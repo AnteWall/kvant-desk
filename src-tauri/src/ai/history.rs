@@ -190,7 +190,7 @@ mod tests {
 
     #[test]
     fn saves_lists_newest_first_and_updates_in_place() {
-        let dir = std::env::temp_dir().join(format!("avanza-desk-chats-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("kvant-desk-chats-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let conn = crate::db::open(&dir.join("t.sqlite")).unwrap();
         save(&conn, &chat("a", "First"), 1).unwrap();

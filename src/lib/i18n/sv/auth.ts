@@ -2,7 +2,7 @@ import type { Messages } from "@/lib/i18n";
 
 export const auth: Messages["auth"] = {
   qrLabel: "QR-kod för BankID",
-  title: "Logga in i AvanzaDesk",
+  title: "Logga in i KvantDesk",
   expired: "Din session har gått ut. Logga in igen för att fortsätta.",
   intro: "Logga in med BankID för att se dina konton och handla.",
   start: "Logga in med BankID",

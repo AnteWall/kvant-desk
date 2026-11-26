@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="src-tauri/icons/logo.svg" width="96" alt="AvanzaDesk logo" />
+<img src="src-tauri/icons/logo.svg" width="96" alt="KvantDesk logo" />
 
-# AvanzaDesk
+# KvantDesk
 
 **A fast, keyboard-first trading terminal for your Avanza account.**
 
-**[Website](https://antewall.github.io/avanza-desk/)** · [Download](https://antewall.github.io/avanza-desk/#download) · [AI assistant](https://antewall.github.io/avanza-desk/assistant/) · [Changelog](https://antewall.github.io/avanza-desk/changelog/)
+**[Website](https://antewall.github.io/kvant-desk/)** · [Download](https://antewall.github.io/kvant-desk/#download) · [AI assistant](https://antewall.github.io/kvant-desk/assistant/) · [Changelog](https://antewall.github.io/kvant-desk/changelog/)
 
-[![CI](https://github.com/AnteWall/avanza-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/AnteWall/avanza-desk/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/AnteWall/avanza-desk?color=00c281)](https://github.com/AnteWall/avanza-desk/releases/latest)
+[![CI](https://github.com/AnteWall/kvant-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/AnteWall/kvant-desk/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/AnteWall/kvant-desk?color=7c3aed)](https://github.com/AnteWall/kvant-desk/releases/latest)
 ![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 
-<img src="docs/screenshots/workspace.png" alt="AvanzaDesk workspace" width="900" />
+<img src="docs/screenshots/workspace.png" alt="KvantDesk workspace" width="900" />
 
 </div>
 
@@ -22,7 +22,7 @@
 
 ## What it is
 
-AvanzaDesk is a desktop app that turns your Avanza account into a Bloomberg-style terminal.
+KvantDesk is a desktop app that turns your Avanza account into a Bloomberg-style terminal.
 You sign in with BankID, and the app shows your holdings, watchlists, live prices, order books,
 news and analysis side by side in resizable panels, and every page is one shortcut away.
 
@@ -76,13 +76,13 @@ Screenshots use made-up demo data (`pnpm demo`, `pnpm screenshots`).
 
 ## Your data stays on your computer
 
-- **No servers of ours.** The app talks directly to Avanza. There is no AvanzaDesk backend, account or tracking.
+- **No servers of ours.** The app talks directly to Avanza. There is no KvantDesk backend, account or tracking.
 - **No passwords.** You sign in with BankID. The app never sees or stores a password.
 - **Session in your OS keychain.** The Avanza session is kept in the system keychain
   (macOS Keychain, Windows Credential Manager, Secret Service on Linux) and removed when you sign out.
 - **Local storage only.** Settings, saved chats and portfolio history live in a local SQLite
   database on your machine.
-- **The app does not place trades.** Trading happens in Avanza. AvanzaDesk only links you there.
+- **The app does not place trades.** Trading happens in Avanza. KvantDesk only links you there.
 - **The assistant is opt-in.** Nothing goes to an AI provider unless you connect one in Settings.
   It runs in a locked-down, read-only mode.
 
@@ -91,17 +91,17 @@ Screenshots use made-up demo data (`pnpm demo`, `pnpm screenshots`).
 macOS and Linux:
 
 ```sh
-curl -fsSL https://antewall.github.io/avanza-desk/install.sh | sh
+curl -fsSL https://antewall.github.io/kvant-desk/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/AnteWall/avanza-desk/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/AnteWall/kvant-desk/main/scripts/install.ps1 | iex
 ```
 
 The app updates itself after that. Or download the latest build for your platform from
-[Releases](https://github.com/AnteWall/avanza-desk/releases/latest):
+[Releases](https://github.com/AnteWall/kvant-desk/releases/latest):
 `.dmg` for macOS (Apple silicon and Intel), `.msi`/`.exe` for Windows, `.AppImage`/`.deb`/`.rpm` for Linux.
 
 ## Build from source
@@ -117,12 +117,12 @@ pnpm tauri build   # build an installer
 
 ## Disclaimer
 
-AvanzaDesk is an independent, unofficial project. It is **not affiliated with, endorsed by or
+KvantDesk is an independent, unofficial project. It is **not affiliated with, endorsed by or
 supported by Avanza Bank AB**. "Avanza" is a trademark of its owner. The app uses Avanza's
 private APIs, which may change or break without notice.
 
 Nothing in this app is investment advice. Data, estimates, alerts and AI answers may be delayed,
-incomplete or wrong. Check them in Avanza before you act. **You use AvanzaDesk entirely at your own
+incomplete or wrong. Check them in Avanza before you act. **You use KvantDesk entirely at your own
 risk**, and every trading decision and its outcome is yours.
 
 The software is provided "as is", without warranty of any kind. The author is not responsible for

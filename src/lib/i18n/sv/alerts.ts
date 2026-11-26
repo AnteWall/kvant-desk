@@ -104,8 +104,8 @@ export const alerts: Messages["alerts"] = {
     editTitle: "Redigera regel",
     newTitle: "Ny regel",
     checks:
-      "AvanzaDesk kollar detta medan appen körs och skickar en notis, högst en gång per dag och värdepapper.",
-    whatToWatch: (name) => `Vad ska AvanzaDesk bevaka${name ? ` för ${name}` : ""}?`,
+      "KvantDesk kollar detta medan appen körs och skickar en notis, högst en gång per dag och värdepapper.",
+    whatToWatch: (name) => `Vad ska KvantDesk bevaka${name ? ` för ${name}` : ""}?`,
   },
   picker: {
     stocks: "Aktier du äger eller bevakar",

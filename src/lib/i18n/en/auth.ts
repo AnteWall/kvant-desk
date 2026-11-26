@@ -1,6 +1,6 @@
 export const auth = {
   qrLabel: "BankID QR code",
-  title: "Sign in to AvanzaDesk",
+  title: "Sign in to KvantDesk",
   expired: "Your session has expired. Sign in again to continue.",
   intro: "Sign in with BankID to see your accounts and trade.",
   start: "Sign in with BankID",

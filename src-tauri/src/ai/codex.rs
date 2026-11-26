@@ -129,7 +129,7 @@ impl Rpc {
                     }
                     (Some(id), Some(_)) => {
                         let refusal = json!({ "id": id, "error": {
-                            "code": -32601, "message": "Not available in AvanzaDesk" } });
+                            "code": -32601, "message": "Not available in KvantDesk" } });
                         let _ = write_line(&reader_stdin, &refusal).await;
                     }
                     _ => on_event(line),
@@ -149,7 +149,7 @@ impl Rpc {
             next: AtomicU64::new(1),
             pending,
         };
-        let client = json!({ "name": "avanza-desk", "title": "AvanzaDesk",
+        let client = json!({ "name": "kvant-desk", "title": "KvantDesk",
             "version": env!("CARGO_PKG_VERSION") });
         rpc.request(
             "initialize",
@@ -203,7 +203,7 @@ pub async fn codex_probe(db: tauri::State<'_, Db>) -> Result<Probe, String> {
     if version < MIN_VERSION {
         let min = MIN_VERSION.map(|n| n.to_string()).join(".");
         probe.error = Some(format!(
-            "AvanzaDesk needs Codex {min} or later. Run `codex update` in a terminal."
+            "KvantDesk needs Codex {min} or later. Run `codex update` in a terminal."
         ));
         return Ok(probe);
     }

@@ -59,9 +59,9 @@ export const briefing = {
   done: {
     title: "You're all caught up",
     today:
-      "Next time you sign in, or open AvanzaDesk after 12 hours away, Home also shows what changed while you were gone.",
+      "Next time you sign in, or open KvantDesk after 12 hours away, Home also shows what changed while you were gone.",
     since:
-      "This page stays as it is until your next visit: when you sign in again, or open AvanzaDesk after 12 hours away.",
+      "This page stays as it is until your next visit: when you sign in again, or open KvantDesk after 12 hours away.",
     openWorkspace: "Open the workspace",
   },
 };

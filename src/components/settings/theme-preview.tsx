@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-/** A tiny AvanzaDesk drawn in one theme's tokens: top bar, nav rail and a panel of rows. */
+/** A tiny KvantDesk drawn in one theme's tokens: top bar, nav rail and a panel of rows. */
 export function ThemePreview({
   theme,
   className,

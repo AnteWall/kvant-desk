@@ -63,7 +63,7 @@ const columns = col.columns([
 ]);
 
 /**
- * AvanzaDesk's own alerts, checked on this computer while the app runs (RuleWatcher): things
+ * KvantDesk's own alerts, checked on this computer while the app runs (RuleWatcher): things
  * Avanza's price alerts can't watch. Rules are also created from any instrument's right-click
  * menu and from the stats in the workspace; suggestions come from your own numbers.
  */

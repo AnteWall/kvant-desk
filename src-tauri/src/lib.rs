@@ -135,8 +135,29 @@ fn avanza_stream_close(streams: tauri::State<'_, Streams>, id: u32) {
     }
 }
 
+/// Keychain service for the session and the AI API keys.
+pub(crate) const KEYCHAIN_SERVICE: &str = "kvant-desk";
+
+/// Moves secrets saved while the app was AvanzaDesk to the new keychain service, once. Best
+/// effort: a failure only means signing in or pasting a key again.
+fn migrate_keychain() {
+    for user in ["session", "anthropic-api-key", "openai-api-key"] {
+        let (Ok(old), Ok(new)) = (
+            keyring::Entry::new("avanza-desk", user),
+            keyring::Entry::new(KEYCHAIN_SERVICE, user),
+        ) else {
+            continue;
+        };
+        if let (Ok(secret), Err(keyring::Error::NoEntry)) = (old.get_password(), new.get_password())
+            && new.set_password(&secret).is_ok()
+        {
+            let _ = old.delete_credential();
+        }
+    }
+}
+
 fn session_entry() -> Result<keyring::Entry, String> {
-    keyring::Entry::new("avanza-desk", "session").map_err(|e| e.to_string())
+    keyring::Entry::new(KEYCHAIN_SERVICE, "session").map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -193,6 +214,7 @@ pub fn run() {
             #[cfg(target_os = "macos")]
             mouse_nav::init(app.handle());
             db::init(app)?;
+            migrate_keychain();
             ai::mcp::init(app)
         })
         .invoke_handler(tauri::generate_handler![

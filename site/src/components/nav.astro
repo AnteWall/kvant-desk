@@ -22,7 +22,7 @@ const starCount = await stars();
     <div class="ml-auto flex items-center gap-2">
       <a
         href={`https://github.com/${REPO}`}
-        aria-label={`Star AvanzaDesk on GitHub${starCount === undefined ? "" : `, ${starCount} stars`}`}
+        aria-label={`Star KvantDesk on GitHub${starCount === undefined ? "" : `, ${starCount} stars`}`}
         class="group hidden h-8 items-center overflow-hidden rounded-md border border-border text-sm transition-colors hover:border-muted-foreground/50 sm:inline-flex"
       >
         <span class="flex h-full items-center gap-2 px-3 text-muted-foreground transition-colors group-hover:bg-muted group-hover:text-foreground">
@@ -44,7 +44,7 @@ const starCount = await stars();
 
 <script>
   // The build-time count is a fallback; this keeps it live between builds.
-  fetch("https://api.github.com/repos/AnteWall/avanza-desk")
+  fetch("https://api.github.com/repos/AnteWall/kvant-desk")
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then(({ stargazers_count: n }: { stargazers_count: number }) => {
       for (const el of document.querySelectorAll("[data-stars]")) el.textContent = n.toLocaleString("sv-SE");

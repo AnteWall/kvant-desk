@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export const basket = {
   title: "Basket",
   intro:
-    "Collect what you want to buy. When you have money, AvanzaDesk splits it over the basket; you place the orders in Avanza. What you already hold doesn't count.",
+    "Collect what you want to buy. When you have money, KvantDesk splits it over the basket; you place the orders in Avanza. What you already hold doesn't count.",
   menu: {
     aria: (n: number) => `Basket, ${n} items`,
     empty: "Empty. Add what you want to buy from a watchlist, or search on the Basket page.",

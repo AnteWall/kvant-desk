@@ -78,7 +78,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: v__VERSION__
-          releaseName: AvanzaDesk v__VERSION__
+          releaseName: KvantDesk v__VERSION__
           releaseBody: |
             ${{ steps.notes.outputs.content }}
 

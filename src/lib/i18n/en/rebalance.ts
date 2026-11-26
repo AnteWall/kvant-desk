@@ -4,7 +4,7 @@ export const rebalance = {
   loading: "your holdings",
   title: "Rebalance",
   intro:
-    "Choose how much of your portfolio each instrument should be. AvanzaDesk works out the orders; you place them in Avanza.",
+    "Choose how much of your portfolio each instrument should be. KvantDesk works out the orders; you place them in Avanza.",
   ask: "Ask the assistant",
   askPrompt: "Suggest target weights for my rebalance plan. What I want from my portfolio: ",
   alertOnDrift: "Alert on drift",

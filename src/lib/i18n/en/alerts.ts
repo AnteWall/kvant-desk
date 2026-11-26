@@ -108,8 +108,8 @@ export const alerts = {
     editTitle: "Edit alert rule",
     newTitle: "New alert rule",
     checks:
-      "AvanzaDesk checks this while it runs and sends a desktop notification, at most once a day per instrument.",
-    whatToWatch: (name?: string) => `What should AvanzaDesk watch${name ? ` for ${name}` : ""}?`,
+      "KvantDesk checks this while it runs and sends a desktop notification, at most once a day per instrument.",
+    whatToWatch: (name?: string) => `What should KvantDesk watch${name ? ` for ${name}` : ""}?`,
   },
   picker: {
     stocks: "Stocks you hold or watch",

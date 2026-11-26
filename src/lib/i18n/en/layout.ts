@@ -27,7 +27,7 @@ export const layout = {
     },
     alerts: {
       label: "Alerts",
-      description: "Your Avanza price and news alerts, and AvanzaDesk's own rules.",
+      description: "Your Avanza price and news alerts, and KvantDesk's own rules.",
     },
     signals: {
       label: "Signals",
@@ -84,8 +84,8 @@ export const layout = {
     closed: "closed",
     realTime: "Real-time",
     delayed: "Delayed",
-    github: "AvanzaDesk on GitHub",
-    star: "Star AvanzaDesk on GitHub",
+    github: "KvantDesk on GitHub",
+    star: "Star KvantDesk on GitHub",
     offline: "Offline",
     unreachable: "Can't reach Avanza",
     connecting: "Connecting…",
@@ -94,7 +94,7 @@ export const layout = {
   },
   window: { minimize: "Minimize", maximize: "Maximize", restore: "Restore" },
   updates: {
-    available: (version: string) => `AvanzaDesk v${version} is available`,
+    available: (version: string) => `KvantDesk v${version} is available`,
     restart: "Restart to update",
     downloading: (version: string) => `Downloading v${version}…`,
     failed: "Update failed",

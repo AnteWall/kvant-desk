@@ -68,7 +68,7 @@ mod tests {
 
     #[test]
     fn upserts_and_reads_series() {
-        let dir = std::env::temp_dir().join(format!("avanza-desk-snap-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("kvant-desk-snap-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut conn = crate::db::open(&dir.join("t.sqlite")).unwrap();
         let row = |key: &str, value| SnapshotRow {

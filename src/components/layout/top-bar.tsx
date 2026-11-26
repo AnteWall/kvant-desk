@@ -38,7 +38,7 @@ export function TopBar({
       <div data-tauri-drag-region={drag} className="flex shrink-0 items-center gap-2 font-semibold">
         <AppLogo />
         <span>
-          Avanza<span className="text-muted-foreground font-normal">{"Desk"}</span>
+          Kvant<span className="text-muted-foreground font-normal">{"Desk"}</span>
         </span>
       </div>
       <HistoryButtons />

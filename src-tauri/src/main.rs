@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    avanza_desk_lib::run()
+    kvant_desk_lib::run()
 }

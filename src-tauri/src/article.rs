@@ -30,7 +30,7 @@ fn client() -> &'static reqwest::Client {
                 }
             }))
             .timeout(Duration::from_secs(15))
-            .user_agent("Mozilla/5.0 AvanzaDesk")
+            .user_agent("Mozilla/5.0 KvantDesk")
             .build()
             .expect("failed to build HTTP client")
     })

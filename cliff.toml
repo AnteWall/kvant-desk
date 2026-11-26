@@ -6,7 +6,7 @@
 header = """
 # Changelog
 
-What changed in each AvanzaDesk release. Generated from commit messages by git-cliff.\n
+What changed in each KvantDesk release. Generated from commit messages by git-cliff.\n
 """
 body = """
 {% if version %}\

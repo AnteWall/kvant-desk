@@ -29,7 +29,7 @@ export const ai = {
     intro:
       "Ask about your holdings, news and instruments in plain language. Answers use your live Avanza data, with charts and links back into the app.",
     points: [
-      "Runs on your own plan with the provider. AvanzaDesk never sees your credentials.",
+      "Runs on your own plan with the provider. KvantDesk never sees your credentials.",
       "The assistant can read your accounts but never trade.",
       "What you ask is sent to the provider you connect.",
     ],
@@ -53,13 +53,13 @@ export const ai = {
     apiKeyHint: (hint: string) => `API key …${hint}`,
     billing: {
       claude:
-        "AvanzaDesk runs Claude Code on this computer and talks to Claude through it, so your questions use your Claude subscription (Pro or Max) and count toward its usage limits. No API key and no extra cost.",
+        "KvantDesk runs Claude Code on this computer and talks to Claude through it, so your questions use your Claude subscription (Pro or Max) and count toward its usage limits. No API key and no extra cost.",
       claudeApi:
-        "AvanzaDesk calls the Claude API directly with your API key. Each question is billed per token to your Anthropic API account, separate from any Claude subscription. Nothing to install.",
+        "KvantDesk calls the Claude API directly with your API key. Each question is billed per token to your Anthropic API account, separate from any Claude subscription. Nothing to install.",
       codex:
-        "AvanzaDesk runs the Codex CLI on this computer and talks to OpenAI through it, so your questions use your ChatGPT plan and its usage limits, or are billed to your OpenAI API account if Codex is signed in with an API key.",
+        "KvantDesk runs the Codex CLI on this computer and talks to OpenAI through it, so your questions use your ChatGPT plan and its usage limits, or are billed to your OpenAI API account if Codex is signed in with an API key.",
       openaiApi:
-        "AvanzaDesk calls the OpenAI API directly with your API key. Each question is billed per token to your OpenAI API account, separate from a ChatGPT plan. Nothing to install.",
+        "KvantDesk calls the OpenAI API directly with your API key. Each question is billed per token to your OpenAI API account, separate from a ChatGPT plan. Nothing to install.",
     },
     errors: {
       claudeDidntStart: "Claude Code didn't start.",
@@ -85,7 +85,7 @@ export const ai = {
     lookingFor: (program: string) => `Looking for ${program}…`,
     notFound: "Not found on this computer.",
     installHint:
-      "Install it, then come back: AvanzaDesk finds it on its own. Already installed somewhere unusual? Locate it.",
+      "Install it, then come back: KvantDesk finds it on its own. Already installed somewhere unusual? Locate it.",
     install: (program: string) => `Install ${program}`,
     locate: "Locate…",
     autoDetect: "Use auto-detect",
@@ -95,11 +95,11 @@ export const ai = {
     signedIn: "Signed in",
     needsFirst: (program: string) => `Needs ${program} first.`,
     signInBrowser: (vendor: string) =>
-      `Sign in with your ${vendor} account in the browser. AvanzaDesk notices when you're done.`,
+      `Sign in with your ${vendor} account in the browser. KvantDesk notices when you're done.`,
     signIn: "Sign in",
     orTerminal: "Or run this in a terminal:",
     runInTerminal:
-      "Run this in a terminal and follow the browser sign-in. AvanzaDesk notices when you're done.",
+      "Run this in a terminal and follow the browser sign-in. KvantDesk notices when you're done.",
     iveSignedIn: "I've signed in",
     guide: "Setup guide",
     plans: (name: string) => `${name} plans`,

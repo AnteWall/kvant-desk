@@ -9,7 +9,7 @@ import { m } from "@/lib/i18n";
 
 const skeleton = <TableSkeleton rows={6} columns={5} />;
 
-/** Your Avanza alerts (read-only: edit them in Avanza), and AvanzaDesk's own local rules. */
+/** Your Avanza alerts (read-only: edit them in Avanza), and KvantDesk's own local rules. */
 export function AlertsPage() {
   return (
     <TabbedPanel

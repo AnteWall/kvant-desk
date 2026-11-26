@@ -3,7 +3,7 @@ import type { Messages } from "@/lib/i18n";
 export const basket: Messages["basket"] = {
   title: "Korg",
   intro:
-    "Samla det du vill köpa. När du har pengar fördelar AvanzaDesk dem över korgen; du lägger ordrarna i Avanza. Det du redan äger räknas inte.",
+    "Samla det du vill köpa. När du har pengar fördelar KvantDesk dem över korgen; du lägger ordrarna i Avanza. Det du redan äger räknas inte.",
   menu: {
     aria: (n) => `Korg, ${n} värdepapper`,
     empty: "Tom. Lägg till det du vill köpa från en bevakningslista, eller sök på Korg-sidan.",

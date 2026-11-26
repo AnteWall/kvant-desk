@@ -1,7 +1,7 @@
 export const settings = {
   language: {
     label: "Language",
-    hint: "The language AvanzaDesk speaks. Changing it reloads the app.",
+    hint: "The language KvantDesk speaks. Changing it reloads the app.",
   },
   saveFailed: {
     title: "Couldn't save settings",
@@ -20,7 +20,7 @@ export const settings = {
     appearance: "Appearance",
     theme: {
       label: "Theme",
-      hint: "How AvanzaDesk looks. System follows your OS light or dark mode.",
+      hint: "How KvantDesk looks. System follows your OS light or dark mode.",
     },
     textSize: {
       label: "Text size",
@@ -47,7 +47,7 @@ export const settings = {
     privacy: "Privacy",
     startPrivate: {
       label: "Start in privacy mode",
-      hint: "Blur amounts every time AvanzaDesk opens, for screen sharing",
+      hint: "Blur amounts every time KvantDesk opens, for screen sharing",
     },
   },
   update: {
@@ -73,8 +73,7 @@ export const settings = {
     spreadsheets: "Spreadsheets",
     quotesFile: {
       label: "Live quotes file",
-      writing: (path: string) =>
-        `Writing your watchlists' quotes to ${path} while AvanzaDesk runs.`,
+      writing: (path: string) => `Writing your watchlists' quotes to ${path} while KvantDesk runs.`,
       hint: "A CSV of your watchlists' quotes, rewritten as prices move. Point Excel or Sheets at it and refresh.",
       change: "Change file…",
       choose: "Choose file…",

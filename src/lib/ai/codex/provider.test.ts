@@ -19,7 +19,7 @@ describe("toSetup", () => {
     const old: CodexProbe = {
       ...found,
       version: "0.128.0",
-      error: "AvanzaDesk needs Codex 0.165.0 or later.",
+      error: "KvantDesk needs Codex 0.165.0 or later.",
       loggedIn: false,
       account: null,
       models: [],

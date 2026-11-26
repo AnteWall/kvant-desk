@@ -1,13 +1,14 @@
 # DESIGN.md
 
-How AvanzaDesk looks and why. Read this before building UI. Tokens live in `src/index.css`;
+How KvantDesk looks and why. Read this before building UI. Tokens live in `src/index.css`;
 this file explains how to use them.
 
-**Name:** the product is written **AvanzaDesk** in all UI text (logo, window title, copy).
-`avanza-desk` is only the repo/package identifier.
+**Name:** the product is written **KvantDesk** in all UI text (logo, window title, copy).
+`kvant-desk` is only the repo/package identifier.
 
-**Logo:** a mint rounded square with Avanza's four rising bars in white, standing on a desk line
-(`AppLogo`, source `src-tauri/icons/logo.svg`). The wordmark is "Avanza" in semibold followed by "Desk" in
+**Logo:** a violet rounded square with a white rising line ending in a dot, standing on a desk line
+(`AppLogo`, source `src-tauri/icons/logo.svg`; app icons use the deeper `#7c3aed` so white reads
+on it). The wordmark is "Kvant" in semibold followed by "Desk" in
 muted regular. To regenerate the app icons, render the SVG to a 1024px PNG and run
 `pnpm tauri icon <png>`.
 
@@ -25,7 +26,7 @@ Avanza's own design system ("Mint"), so the app feels like Avanza.
    content after that. Labels and secondary values recede
    into muted grays; titles, symbols and key values use full contrast and a heavier weight so
    the eye finds them first.
-2. **Color means something.** Blue = up/buy, red = down/sell, mint green = brand/focus/active.
+2. **Color means something.** Blue = up/buy, red = down/sell, violet = brand/focus/active.
    Never use these colors for decoration. Everything else is neutral.
 3. **Dense but calm.** 13px body text, 32px rows, 4px gutters. Density comes from tight
    spacing and small type, never from extra borders or boxes.
@@ -72,7 +73,7 @@ Neutrals are Mint's cool, slightly teal-tinted grays.
 | `border`              | `#243133`           | `#dfe5e7` | Panel edges, row dividers                     |
 | `input`               | `#243133`           | `#c0cbce` | Input borders                                 |
 | `primary`             | `#f9fbfb`           | `#0d1112` | Neutral primary button (inverted)             |
-| `brand` / `ring`      | `#00c281`           | `#047f5f` | Logo, active nav, focus ring, chart line      |
+| `brand` / `ring`      | `#a78bfa`           | `#6d28d9` | Logo, active nav, focus ring, chart line      |
 | `up`                  | `#4f99ed`           | `#2970c2` | Positive change, bid side                     |
 | `down`                | `#e85582`           | `#d0184d` | Negative change, ask side                     |
 | `buy`                 | `#2970c2`           | `#2970c2` | Buy button / buy side fill                    |
@@ -83,11 +84,9 @@ Neutrals are Mint's cool, slightly teal-tinted grays.
 
 Rules:
 
-- **Text tokens pass 4.5:1** on `card` and `muted` in both themes (light `brand` is a shade
-  darker than Avanza's `#068e6a`, which measured 4.13:1 on white). Check new values before
-  changing one. `prefers-contrast: more` firms up `border` and `muted-foreground`.
-- **Up is blue, not green.** Like Avanza, which keeps red/green colorblind-safe and green free
-  for the brand. Flat (0) is `muted-foreground`.
+- **Text tokens pass 4.5:1** on `card` and `muted` in both themes (`brand` measures 6.8:1 dark,
+  7.1:1 light). Check new values before changing one. `prefers-contrast: more` firms up `border` and `muted-foreground`.
+- **Up is blue, not green.** Blue/red stays colorblind-safe where red/green doesn't. Flat (0) is `muted-foreground`.
 - Use `<Change ratio={…} />` (`components/common/change.tsx`) for any signed percentage
   instead of picking the color yourself.
 - Tints: use opacity on the token for backgrounds (`bg-up/15` for depth bars,

@@ -52,9 +52,9 @@ export const briefing: Messages["briefing"] = {
   done: {
     title: "Du är ikapp",
     today:
-      "Nästa gång du loggar in, eller öppnar AvanzaDesk efter 12 timmar borta, visar Hem också vad som hänt medan du var borta.",
+      "Nästa gång du loggar in, eller öppnar KvantDesk efter 12 timmar borta, visar Hem också vad som hänt medan du var borta.",
     since:
-      "Sidan står kvar som den är till ditt nästa besök: när du loggar in igen, eller öppnar AvanzaDesk efter 12 timmar borta.",
+      "Sidan står kvar som den är till ditt nästa besök: när du loggar in igen, eller öppnar KvantDesk efter 12 timmar borta.",
     openWorkspace: "Öppna arbetsytan",
   },
 };

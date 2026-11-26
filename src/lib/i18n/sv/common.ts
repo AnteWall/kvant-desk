@@ -78,7 +78,7 @@ export const common: Messages["common"] = {
     youSold: "Du sålde",
   },
   releaseNotes: {
-    title: "Nyheter i AvanzaDesk",
+    title: "Nyheter i KvantDesk",
     onGithub: "På GitHub",
     breaking: "Viktig ändring: ",
     allReleases: "Alla versioner",

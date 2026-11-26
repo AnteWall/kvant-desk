@@ -1,6 +1,6 @@
 import { getSetting, saveSetting } from "@/lib/settings";
 
-// The assistant is opt-in per provider: until the user connects one, AvanzaDesk never looks for
+// The assistant is opt-in per provider: until the user connects one, KvantDesk never looks for
 // or starts its program, and with none connected it serves no tools at all. Disconnecting stops
 // that provider; chats and preferences stay.
 

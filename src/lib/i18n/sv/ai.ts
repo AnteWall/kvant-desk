@@ -29,7 +29,7 @@ export const ai: Messages["ai"] = {
     intro:
       "Fråga om dina innehav, nyheter och värdepapper med egna ord. Svaren bygger på din aktuella data från Avanza, med grafer och länkar tillbaka in i appen.",
     points: [
-      "Körs på ditt eget abonnemang hos leverantören. AvanzaDesk ser aldrig dina inloggningsuppgifter.",
+      "Körs på ditt eget abonnemang hos leverantören. KvantDesk ser aldrig dina inloggningsuppgifter.",
       "Assistenten kan läsa dina konton men aldrig handla.",
       "Det du frågar skickas till leverantören du ansluter.",
     ],
@@ -51,13 +51,13 @@ export const ai: Messages["ai"] = {
     apiKeyHint: (hint: string) => `API-nyckel …${hint}`,
     billing: {
       claude:
-        "AvanzaDesk kör Claude Code på den här datorn och pratar med Claude genom det, så dina frågor använder ditt Claude-abonnemang (Pro eller Max) och räknas mot dess användningsgränser. Ingen API-nyckel och ingen extra kostnad.",
+        "KvantDesk kör Claude Code på den här datorn och pratar med Claude genom det, så dina frågor använder ditt Claude-abonnemang (Pro eller Max) och räknas mot dess användningsgränser. Ingen API-nyckel och ingen extra kostnad.",
       claudeApi:
-        "AvanzaDesk anropar Claude API direkt med din API-nyckel. Varje fråga debiteras per token på ditt Anthropic API-konto, separat från ett eventuellt Claude-abonnemang. Inget att installera.",
+        "KvantDesk anropar Claude API direkt med din API-nyckel. Varje fråga debiteras per token på ditt Anthropic API-konto, separat från ett eventuellt Claude-abonnemang. Inget att installera.",
       codex:
-        "AvanzaDesk kör Codex CLI på den här datorn och pratar med OpenAI genom det, så dina frågor använder ditt ChatGPT-abonnemang och dess användningsgränser, eller debiteras ditt OpenAI API-konto om Codex är inloggat med en API-nyckel.",
+        "KvantDesk kör Codex CLI på den här datorn och pratar med OpenAI genom det, så dina frågor använder ditt ChatGPT-abonnemang och dess användningsgränser, eller debiteras ditt OpenAI API-konto om Codex är inloggat med en API-nyckel.",
       openaiApi:
-        "AvanzaDesk anropar OpenAI API direkt med din API-nyckel. Varje fråga debiteras per token på ditt OpenAI API-konto, separat från ett ChatGPT-abonnemang. Inget att installera.",
+        "KvantDesk anropar OpenAI API direkt med din API-nyckel. Varje fråga debiteras per token på ditt OpenAI API-konto, separat från ett ChatGPT-abonnemang. Inget att installera.",
     },
     errors: {
       claudeDidntStart: "Claude Code startade inte.",
@@ -84,7 +84,7 @@ export const ai: Messages["ai"] = {
     lookingFor: (program: string) => `Letar efter ${program}…`,
     notFound: "Hittades inte på den här datorn.",
     installHint:
-      "Installera det och kom sedan tillbaka: AvanzaDesk hittar det själv. Redan installerat på ett ovanligt ställe? Leta upp det.",
+      "Installera det och kom sedan tillbaka: KvantDesk hittar det själv. Redan installerat på ett ovanligt ställe? Leta upp det.",
     install: (program: string) => `Installera ${program}`,
     locate: "Leta upp…",
     autoDetect: "Hitta automatiskt",
@@ -94,11 +94,11 @@ export const ai: Messages["ai"] = {
     signedIn: "Inloggad",
     needsFirst: (program: string) => `Kräver ${program} först.`,
     signInBrowser: (vendor: string) =>
-      `Logga in med ditt ${vendor}-konto i webbläsaren. AvanzaDesk märker när du är klar.`,
+      `Logga in med ditt ${vendor}-konto i webbläsaren. KvantDesk märker när du är klar.`,
     signIn: "Logga in",
     orTerminal: "Eller kör det här i en terminal:",
     runInTerminal:
-      "Kör det här i en terminal och följ inloggningen i webbläsaren. AvanzaDesk märker när du är klar.",
+      "Kör det här i en terminal och följ inloggningen i webbläsaren. KvantDesk märker när du är klar.",
     iveSignedIn: "Jag har loggat in",
     guide: "Installationsguide",
     plans: (name: string) => `Abonnemang för ${name}`,

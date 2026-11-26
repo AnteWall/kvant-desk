@@ -7,7 +7,7 @@ import { m } from "@/lib/i18n";
 import { getSetting, onRemoteSetting, saveSetting } from "@/lib/settings";
 import type { Signal, SignalKind } from "@/lib/signals";
 
-// AvanzaDesk's own alert rules, checked locally (RuleWatcher) because Avanza's alerts only
+// KvantDesk's own alert rules, checked locally (RuleWatcher) because Avanza's alerts only
 // watch prices. A rule watches one instrument (`target`) or everything it applies to.
 // Thresholds are entered in percent (drift: its weight minus its target), except `signal`,
 // which is a signal score, and `price`, a price level in the instrument's currency.

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import type { Provider } from "@/lib/ai/types";
 import { m } from "@/lib/i18n";
 
-/** Connecting a provider that runs with the user's API key: paste it, AvanzaDesk checks it. */
+/** Connecting a provider that runs with the user's API key: paste it, KvantDesk checks it. */
 export function ApiKeySetup({ provider }: { provider: Provider }) {
   const { data: setup, isFetching, setApiKey } = useProviderSetup(provider);
   const [key, setKey] = useState("");

@@ -11,7 +11,7 @@ const TEXT = /(?<![=-])>([^<>{}();=`]*?[A-Za-z]{2}[^<>{}();=`]*)</g;
 const PROP = /\b(?:title|placeholder|aria-label|label|hint|description)="([^"]*[A-Za-z]{2}[^"]*)"/g;
 // Names, codes and symbols read the same in every language.
 const ALLOWED =
-  /^(AvanzaDesk|Avanza|Claude|Claude Code|Codex|OpenAI|ChatGPT|GitHub|[A-Z0-9]{1,5})$/;
+  /^(KvantDesk|Kvant|Avanza|Claude|Claude Code|Codex|OpenAI|ChatGPT|GitHub|[A-Z0-9]{1,5})$/;
 
 function literals(file: string) {
   const code = readFileSync(path.join(ROOT, file), "utf8")

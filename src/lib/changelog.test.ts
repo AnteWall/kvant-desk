@@ -5,7 +5,7 @@ import { compareVersions, parseChangelog, unseenReleases } from "./changelog";
 // The shape git-cliff writes with cliff.toml.
 const md = `# Changelog
 
-What changed in each AvanzaDesk release. Generated from commit messages by git-cliff.
+What changed in each KvantDesk release. Generated from commit messages by git-cliff.
 
 ## Unreleased
 

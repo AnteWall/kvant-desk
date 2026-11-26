@@ -1,5 +1,5 @@
 {
-  description = "avanza-desk: Tauri + React + shadcn dev environment";
+  description = "kvant-desk: Tauri + React + shadcn dev environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";

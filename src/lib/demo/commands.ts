@@ -26,7 +26,7 @@ export function commandResponse(cmd: string, args: Record<string, unknown>): unk
     case "plugin:app|version":
       return "0.0.0-demo";
     case "plugin:app|name":
-      return "AvanzaDesk";
+      return "KvantDesk";
     case "plugin:updater|check":
       return null;
     case "plugin:notification|is_permission_granted":

@@ -5,7 +5,7 @@ import { m } from "@/lib/i18n";
 import { formatDecimal } from "./format";
 import { getSetting, saveSetting } from "./settings";
 
-// A CSV of your watchlists' quotes that AvanzaDesk keeps rewriting while it runs, so a
+// A CSV of your watchlists' quotes that KvantDesk keeps rewriting while it runs, so a
 // spreadsheet can refresh from it (Excel: Data › From Text/CSV, then refresh every minute).
 
 const KEY = "live-quotes-file";

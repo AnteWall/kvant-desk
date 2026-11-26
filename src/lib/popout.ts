@@ -12,7 +12,7 @@ export async function openPopout(id: string, name: string, type?: string) {
   const search = new URLSearchParams({ ob: id, ...(type ? { type } : {}) });
   const window = new WebviewWindow(label, {
     url: `/popout?${search}`,
-    title: `${name} · AvanzaDesk`,
+    title: `${name} · KvantDesk`,
     width: 960,
     height: 640,
     minWidth: 560,

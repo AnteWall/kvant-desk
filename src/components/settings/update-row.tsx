@@ -26,10 +26,7 @@ export function UpdateRow() {
   const [installing, setInstalling] = useState(false);
 
   return (
-    <SettingsRow
-      label={`AvanzaDesk v${version ?? ""}`}
-      hint={updateHint(isFetching, error, update)}
-    >
+    <SettingsRow label={`KvantDesk v${version ?? ""}`} hint={updateHint(isFetching, error, update)}>
       {update ? (
         <Button
           size="sm"

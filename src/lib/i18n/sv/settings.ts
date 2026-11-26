@@ -3,7 +3,7 @@ import type { Messages } from "@/lib/i18n";
 export const settings: Messages["settings"] = {
   language: {
     label: "Språk",
-    hint: "Språket i AvanzaDesk. Appen laddas om när du byter.",
+    hint: "Språket i KvantDesk. Appen laddas om när du byter.",
   },
   saveFailed: {
     title: "Kunde inte spara inställningarna",
@@ -22,7 +22,7 @@ export const settings: Messages["settings"] = {
     appearance: "Utseende",
     theme: {
       label: "Tema",
-      hint: "Hur AvanzaDesk ser ut. System följer ljust eller mörkt läge i datorn.",
+      hint: "Hur KvantDesk ser ut. System följer ljust eller mörkt läge i datorn.",
     },
     textSize: {
       label: "Textstorlek",
@@ -49,7 +49,7 @@ export const settings: Messages["settings"] = {
     privacy: "Integritet",
     startPrivate: {
       label: "Starta i integritetsläge",
-      hint: "Gör belopp suddiga varje gång AvanzaDesk öppnas, för skärmdelning",
+      hint: "Gör belopp suddiga varje gång KvantDesk öppnas, för skärmdelning",
     },
   },
   update: {
@@ -76,7 +76,7 @@ export const settings: Messages["settings"] = {
     quotesFile: {
       label: "Fil med livekurser",
       writing: (path) =>
-        `Skriver kurserna i dina bevakningslistor till ${path} medan AvanzaDesk körs.`,
+        `Skriver kurserna i dina bevakningslistor till ${path} medan KvantDesk körs.`,
       hint: "En CSV med kurserna i dina bevakningslistor som skrivs om när priserna rör sig. Peka Excel eller Google Kalkylark mot den och uppdatera.",
       change: "Byt fil…",
       choose: "Välj fil…",

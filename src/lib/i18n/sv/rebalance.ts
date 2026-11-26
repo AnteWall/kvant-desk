@@ -4,7 +4,7 @@ export const rebalance: Messages["rebalance"] = {
   loading: "dina innehav",
   title: "Ombalansera",
   intro:
-    "Välj hur stor del av portföljen varje värdepapper ska vara. AvanzaDesk räknar fram ordrarna; du lägger dem i Avanza.",
+    "Välj hur stor del av portföljen varje värdepapper ska vara. KvantDesk räknar fram ordrarna; du lägger dem i Avanza.",
   ask: "Fråga assistenten",
   askPrompt: "Föreslå målvikter för min ombalansering. Det här vill jag med min portfölj: ",
   alertOnDrift: "Bevaka avvikelse",

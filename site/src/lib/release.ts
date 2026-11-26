@@ -1,5 +1,5 @@
 // The latest GitHub release, read once at build time. The site workflow rebuilds after every release.
-export const REPO = "AnteWall/avanza-desk";
+export const REPO = "AnteWall/kvant-desk";
 export const RELEASES_URL = `https://github.com/${REPO}/releases/latest`;
 
 export type Download = {

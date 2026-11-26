@@ -78,7 +78,7 @@ export const common = {
     youSold: "You sold",
   },
   releaseNotes: {
-    title: "What's new in AvanzaDesk",
+    title: "What's new in KvantDesk",
     onGithub: "On GitHub",
     breaking: "Breaking: ",
     allReleases: "All releases",

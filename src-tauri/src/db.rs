@@ -48,11 +48,26 @@ pub(crate) fn open(path: &std::path::Path) -> Result<Connection, Box<dyn std::er
     Ok(conn)
 }
 
-/// Opens `<app data dir>/avanza-desk.sqlite` and runs pending migrations.
+/// Opens `<app data dir>/kvant-desk.sqlite` and runs pending migrations.
 pub fn init(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let dir = app.path().app_data_dir()?;
     std::fs::create_dir_all(&dir)?;
-    app.manage(Db(Mutex::new(open(&dir.join("avanza-desk.sqlite"))?)));
+    let path = dir.join("kvant-desk.sqlite");
+    // The app was AvanzaDesk (identifier app.avanzadesk.desktop) until 0.8: bring its database
+    // along once. The data dir is `<platform data dir>/<identifier>` on every OS.
+    let legacy = dir
+        .with_file_name("app.avanzadesk.desktop")
+        .join("avanza-desk.sqlite");
+    if !path.exists() && legacy.exists() {
+        copy_db(&legacy, &path)?;
+    }
+    app.manage(Db(Mutex::new(open(&path)?)));
+    Ok(())
+}
+
+/// Copies a database with its WAL folded in, without touching the source.
+fn copy_db(from: &std::path::Path, to: &std::path::Path) -> rusqlite::Result<()> {
+    Connection::open(from)?.execute("VACUUM INTO ?1", [to.to_string_lossy()])?;
     Ok(())
 }
 
@@ -104,7 +119,7 @@ mod tests {
 
     #[test]
     fn migrated_db_upserts_settings() {
-        let dir = std::env::temp_dir().join(format!("avanza-desk-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("kvant-desk-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let conn = open(&dir.join("t.sqlite")).unwrap();
         for v in ["1", "2"] {
@@ -120,6 +135,24 @@ mod tests {
             })
             .unwrap();
         assert_eq!(v, "2");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn copy_db_keeps_rows() {
+        let dir = std::env::temp_dir().join(format!("kvant-desk-copy-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (from, to) = (dir.join("old.sqlite"), dir.join("new.sqlite"));
+        open(&from)
+            .unwrap()
+            .execute("INSERT INTO settings VALUES ('k', '1')", [])
+            .unwrap();
+        copy_db(&from, &to).unwrap();
+        let v: String = open(&to)
+            .unwrap()
+            .query_row("SELECT value FROM settings", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, "1");
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

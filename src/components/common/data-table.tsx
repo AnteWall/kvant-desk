@@ -59,10 +59,7 @@ async function exportTable(table: HTMLTableElement | null) {
   if (!table) return;
   const cells = (tr: HTMLTableRowElement) => [...tr.cells].map((c) => c.innerText.trim());
   const rows = [...table.querySelectorAll<HTMLTableRowElement>("thead tr, tbody tr")].map(cells);
-  const path = await pickCsvPath(
-    m.common.dataTable.exportTitle,
-    `avanzadesk-${stockholmDay()}.csv`,
-  );
+  const path = await pickCsvPath(m.common.dataTable.exportTitle, `kvantdesk-${stockholmDay()}.csv`);
   if (!path) return;
   try {
     await writeCsv(path, toCsv(rows));

@@ -39,7 +39,7 @@ export function DataSettings() {
   const [intervals, setIntervals] = useState(getRefreshIntervals);
   const quotesPath = useLiveQuotesPath();
   const pickQuotesFile = async () => {
-    const path = await pickCsvPath(m.settings.data.quotesFile.label, "avanzadesk-quotes.csv");
+    const path = await pickCsvPath(m.settings.data.quotesFile.label, "kvantdesk-quotes.csv");
     if (path) setLiveQuotesPath(path);
   };
 

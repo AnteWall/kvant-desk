@@ -63,7 +63,7 @@ export const SAFETY = [
   },
   {
     title: "Locked down",
-    text: "Claude Code runs with its own tools switched off, so it only gets AvanzaDesk's tools, plus web search if you leave it on. Codex runs in a read-only sandbox with the shell off.",
+    text: "Claude Code runs with its own tools switched off, so it only gets KvantDesk's tools, plus web search if you leave it on. Codex runs in a read-only sandbox with the shell off.",
   },
   {
     title: "Off until you connect it",
@@ -71,6 +71,6 @@ export const SAFETY = [
   },
   {
     title: "Your chats stay with you",
-    text: "Conversations are saved in the app's local database; there is no AvanzaDesk server. Privacy mode blurs answers too, since they quote your amounts.",
+    text: "Conversations are saved in the app's local database; there is no KvantDesk server. Privacy mode blurs answers too, since they quote your amounts.",
   },
 ];

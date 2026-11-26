@@ -29,7 +29,7 @@ export const layout: Messages["layout"] = {
     },
     alerts: {
       label: "Bevakningar",
-      description: "Dina kurs- och nyhetsbevakningar hos Avanza och AvanzaDesks egna regler.",
+      description: "Dina kurs- och nyhetsbevakningar hos Avanza och KvantDesks egna regler.",
     },
     signals: {
       label: "Signaler",
@@ -87,8 +87,8 @@ export const layout: Messages["layout"] = {
     closed: "stängd",
     realTime: "Realtid",
     delayed: "Fördröjd",
-    github: "AvanzaDesk på GitHub",
-    star: "Stjärnmärk AvanzaDesk på GitHub",
+    github: "KvantDesk på GitHub",
+    star: "Stjärnmärk KvantDesk på GitHub",
     offline: "Offline",
     unreachable: "Kan inte nå Avanza",
     connecting: "Ansluter…",
@@ -97,7 +97,7 @@ export const layout: Messages["layout"] = {
   },
   window: { minimize: "Minimera", maximize: "Maximera", restore: "Återställ" },
   updates: {
-    available: (version) => `AvanzaDesk v${version} finns att hämta`,
+    available: (version) => `KvantDesk v${version} finns att hämta`,
     restart: "Starta om och uppdatera",
     downloading: (version) => `Laddar ner v${version}…`,
     failed: "Uppdateringen misslyckades",

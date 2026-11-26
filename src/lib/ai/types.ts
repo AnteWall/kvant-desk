@@ -105,7 +105,7 @@ export type Provider = {
   /** Signs in from the app (opens the browser), when the program supports it. */
   signIn?: () => Promise<void>;
   /**
-   * Set on a provider that runs in AvanzaDesk with the user's API key instead of a program on
+   * Set on a provider that runs in KvantDesk with the user's API key instead of a program on
    * this computer: saves the key (null removes it).
    */
   setApiKey?: (key: string | null) => Promise<void>;

@@ -21,7 +21,7 @@ rm -f "$sidfile"
 
 # Wait for the app to start. Warm builds take seconds; a cold build needs START_TIMEOUT raised.
 started=0
-for _ in $(seq "${START_TIMEOUT:-60}"); do grep -q 'target/debug/avanza-desk`' "$log" && started=1 && break; sleep 1; done
+for _ in $(seq "${START_TIMEOUT:-60}"); do grep -q 'target/debug/kvant-desk`' "$log" && started=1 && break; sleep 1; done
 [ "$started" = 1 ] && sleep "$secs" || echo "app did not start within ${START_TIMEOUT:-60}s" >&2
 
 pkill -TERM -s "$sid"; sleep 2; pkill -KILL -s "$sid"

@@ -42,7 +42,7 @@ impl Vendor {
             Self::Anthropic => "anthropic-api-key",
             Self::Openai => "openai-api-key",
         };
-        keyring::Entry::new("avanza-desk", user).map_err(|e| e.to_string())
+        keyring::Entry::new(crate::KEYCHAIN_SERVICE, user).map_err(|e| e.to_string())
     }
 
     /// Keys are `sk-…` (Anthropic's `sk-ant-…`); anything else is a paste mistake, and the key

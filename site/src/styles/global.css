@@ -2,7 +2,7 @@
 @import "@fontsource-variable/roboto";
 @import "@fontsource-variable/roboto-mono";
 
-/* AvanzaDesk's dark tokens (src/index.css, DESIGN.md). The site is dark like the app's default. */
+/* KvantDesk's dark tokens (src/index.css, DESIGN.md). The site is dark like the app's default. */
 :root {
   color-scheme: dark;
   --background: #090b0b;
@@ -14,7 +14,7 @@
   --muted: #192224;
   --muted-foreground: #9aa8ac;
   --border: #243133;
-  --brand: #00c281;
+  --brand: #a78bfa;
   --up: #4f99ed;
   --down: #e85582;
   --warning: #f58f6c;
