@@ -9,6 +9,7 @@ export const InstrumentType = {
   Warrant: "WARRANT",
   FutureForward: "FUTURE_FORWARD",
   Option: "OPTION",
+  Bond: "BOND",
 } as const;
 export type InstrumentType = (typeof InstrumentType)[keyof typeof InstrumentType];
 

@@ -7,5 +7,29 @@
   "rules": {},
   "env": {
     "builtin": true
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/lib/broker/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@kvant-dev/avanza",
+                "message": "Only src/lib/broker/avanza/ sees Avanza's shapes; use the broker model."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/lib/broker/avanza/**"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
 }
