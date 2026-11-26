@@ -1,5 +1,5 @@
+import type { WatchlistRow } from "@kvant-dev/avanza";
 import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import type { WatchlistRow } from "avanza-ts";
 import { Bell, NotebookPen } from "lucide-react";
 import { useEffect, useMemo } from "react";
 

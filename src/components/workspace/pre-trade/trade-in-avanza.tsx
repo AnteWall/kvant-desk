@@ -8,7 +8,7 @@ import type { Instrument } from "@/lib/avanza/instrument";
 import { avanzaOrderUrl } from "@/lib/avanza/links";
 import { m } from "@/lib/i18n";
 
-/** Hands the order over to Avanza's own order page (avanza-ts can't place orders). */
+/** Hands the order over to Avanza's own order page (@kvant-dev/avanza can't place orders). */
 export function TradeInAvanza({
   instrument,
   side,

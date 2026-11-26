@@ -1,4 +1,4 @@
-import type { PositionListResponse } from "avanza-ts";
+import type { PositionListResponse } from "@kvant-dev/avanza";
 
 import {
   aggregateHoldings,

@@ -1,5 +1,5 @@
+import type { ScreenedStock } from "@kvant-dev/avanza";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import type { ScreenedStock } from "avanza-ts";
 
 import { Change } from "@/components/common/change";
 import { CountryFlag } from "@/components/common/country-flag";

@@ -1,11 +1,11 @@
-import { queryOptions, type QueryClient } from "@tanstack/react-query";
-import { invoke } from "@tauri-apps/api/core";
 import {
   AvanzaAuthenticationRequiredError,
   AvanzaClient,
   AvanzaHttpError,
   type SessionInfoResponse,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
+import { queryOptions, type QueryClient } from "@tanstack/react-query";
+import { invoke } from "@tauri-apps/api/core";
 
 import { tauriFetch } from "./tauri-fetch";
 

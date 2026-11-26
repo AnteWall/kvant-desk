@@ -1,4 +1,4 @@
-import type { InsightsPeriod, PerformancePeriod } from "avanza-ts";
+import type { InsightsPeriod, PerformancePeriod } from "@kvant-dev/avanza";
 import { useState } from "react";
 
 import { AttributionTable } from "@/components/analysis/benchmark/attribution-table";

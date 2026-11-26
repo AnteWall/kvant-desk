@@ -1,5 +1,5 @@
+import type { SearchHit } from "@kvant-dev/avanza";
 import { useQuery } from "@tanstack/react-query";
-import type { SearchHit } from "avanza-ts";
 import { cn } from "cn";
 
 import { CountryFlag } from "@/components/common/country-flag";

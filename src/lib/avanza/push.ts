@@ -1,4 +1,3 @@
-import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import {
   AvanzaHttpError,
   type MarketTrade,
@@ -10,7 +9,8 @@ import {
   type PushTrade,
   type StockQuote,
   type WatchlistRow,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
+import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { m } from "@/lib/i18n";

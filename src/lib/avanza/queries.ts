@@ -1,4 +1,3 @@
-import { queryOptions } from "@tanstack/react-query";
 import type {
   AlertsResponse,
   ChartPeriod,
@@ -8,8 +7,9 @@ import type {
   PerformancePeriod,
   SearchHit,
   TransactionListFilter,
-} from "avanza-ts";
-import type { SearchInstrumentType } from "avanza-ts";
+} from "@kvant-dev/avanza";
+import type { SearchInstrumentType } from "@kvant-dev/avanza";
+import { queryOptions } from "@tanstack/react-query";
 
 import { accountIds, getAccount } from "@/lib/account";
 import { refreshEvery } from "@/lib/refresh-intervals";

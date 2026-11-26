@@ -22,7 +22,7 @@ const CALL_TIMEOUT: Duration = Duration::from_secs(30);
 /// Providers read our bearer token from this variable, so it isn't on any command line.
 pub const TOKEN_ENV: &str = "AVANZA_DESK_MCP_TOKEN";
 
-/// MCP server the AI provider (claude, codex) connects to; the API provider calls it directly. The tools run in the webview, where the avanza-ts
+/// MCP server the AI provider (claude, codex) connects to; the API provider calls it directly. The tools run in the webview, where the @kvant-dev/avanza
 /// session and query cache live: each call is emitted as `mcp-call` and answered by `mcp_result`.
 pub struct Mcp {
     pub url: String,

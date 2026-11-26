@@ -1,5 +1,5 @@
+import type { Transaction } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { Transaction } from "avanza-ts";
 import { useState } from "react";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";

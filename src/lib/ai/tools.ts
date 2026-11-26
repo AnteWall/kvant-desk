@@ -1,6 +1,6 @@
+import { chartPeriods, performancePeriods } from "@kvant-dev/avanza";
 import type { QueryClient } from "@tanstack/react-query";
 import { invoke } from "@tauri-apps/api/core";
-import { chartPeriods, performancePeriods } from "avanza-ts";
 
 import { linkFor } from "@/lib/ai/links";
 import { getPreferences } from "@/lib/ai/preferences";

@@ -1,4 +1,4 @@
-import { AvanzaHttpError } from "avanza-ts";
+import { AvanzaHttpError } from "@kvant-dev/avanza";
 
 import { m } from "@/lib/i18n";
 

@@ -1,5 +1,5 @@
+import type { WatchlistRow } from "@kvant-dev/avanza";
 import type { QueryClient } from "@tanstack/react-query";
-import type { WatchlistRow } from "avanza-ts";
 import { useSyncExternalStore } from "react";
 
 import type { ContextItem } from "./ai/context";

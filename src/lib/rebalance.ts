@@ -1,5 +1,5 @@
+import type { SearchHit } from "@kvant-dev/avanza";
 import type { QueryClient } from "@tanstack/react-query";
-import type { SearchHit } from "avanza-ts";
 
 import { OrderSide } from "@/lib/avanza/codes";
 import { instrumentQuery } from "@/lib/avanza/queries";

@@ -1,4 +1,4 @@
-import type { Alert, DealItem, OrderItem } from "avanza-ts";
+import type { Alert, DealItem, OrderItem } from "@kvant-dev/avanza";
 
 import { toAlertRow, toDealRow, toOrderRow } from "./loose-records";
 

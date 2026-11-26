@@ -1,4 +1,4 @@
-import type { OrderDepth } from "avanza-ts";
+import type { OrderDepth } from "@kvant-dev/avanza";
 
 import { estimateFill } from "./fill-estimate";
 

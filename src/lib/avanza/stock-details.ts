@@ -1,7 +1,7 @@
-import type { InsiderTrade } from "avanza-ts";
+import type { InsiderTrade } from "@kvant-dev/avanza";
 
 /**
- * The parts of Avanza's `/market-guide/stock/{id}/details` the dossier reads. avanza-ts has no
+ * The parts of Avanza's `/market-guide/stock/{id}/details` the dossier reads. @kvant-dev/avanza has no
  * typed stock version of `instrumentDetails`; fields Avanza leaves out stay optional.
  */
 export type StockDetails = {

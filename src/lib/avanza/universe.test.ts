@@ -1,4 +1,4 @@
-import type { PositionListResponse, WatchlistRow } from "avanza-ts";
+import type { PositionListResponse, WatchlistRow } from "@kvant-dev/avanza";
 import { expect, test } from "vitest";
 
 import { buildUniverse } from "./universe";

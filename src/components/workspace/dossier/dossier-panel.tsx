@@ -1,6 +1,6 @@
+import type { ChartPeriod } from "@kvant-dev/avanza";
 import { useQuery } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
-import type { ChartPeriod } from "avanza-ts";
 import { FileText, PictureInPicture2 } from "lucide-react";
 import { useEffect, useState } from "react";
 

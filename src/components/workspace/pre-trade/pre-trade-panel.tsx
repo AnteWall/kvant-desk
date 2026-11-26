@@ -27,7 +27,7 @@ const estimateSkeleton = (
 );
 
 /**
- * Pre-trade calculator. avanza-ts can't place orders, so the submit button opens the order in
+ * Pre-trade calculator. @kvant-dev/avanza can't place orders, so the submit button opens the order in
  * Avanza.
  * The inputs stay usable while the estimate loads or fails.
  */

@@ -1,4 +1,4 @@
-import type { EtfDetailsResponse } from "avanza-ts";
+import type { EtfDetailsResponse } from "@kvant-dev/avanza";
 
 import type { Instrument } from "./instrument";
 import { loadLookThrough, type LookThroughSources } from "./look-through";

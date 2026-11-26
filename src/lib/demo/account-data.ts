@@ -1,4 +1,4 @@
-import type { Transaction } from "avanza-ts";
+import type { Transaction } from "@kvant-dev/avanza";
 
 import { InstrumentType } from "@/lib/avanza/codes";
 

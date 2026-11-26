@@ -14,7 +14,7 @@ import type {
   TransactionListResponse,
   UpcomingDividendsResponse,
   YearSummaryResponse,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 import { InstrumentType } from "@/lib/avanza/codes";
 import { historyStats } from "@/lib/rebalance-check";

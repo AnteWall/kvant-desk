@@ -1,5 +1,5 @@
+import type { ChartPeriod } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { ChartPeriod } from "avanza-ts";
 
 import { AskMenu } from "@/components/ai/ask-menu";
 import { AsyncBoundary } from "@/components/common/async-boundary";

@@ -1,4 +1,4 @@
-import type { YearSummaryResponse } from "avanza-ts";
+import type { YearSummaryResponse } from "@kvant-dev/avanza";
 
 /** One calendar year of the whole portfolio, amounts in SEK. */
 export type YearRow = {

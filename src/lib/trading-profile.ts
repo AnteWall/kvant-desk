@@ -1,4 +1,4 @@
-import type { Transaction } from "avanza-ts";
+import type { Transaction } from "@kvant-dev/avanza";
 
 import { TransactionSide } from "@/lib/avanza/codes";
 import { formatCompact, formatDate, formatInteger, formatPercent, formatPrice } from "@/lib/format";

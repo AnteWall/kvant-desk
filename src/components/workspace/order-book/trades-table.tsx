@@ -1,5 +1,5 @@
+import type { MarketTrade } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { MarketTrade } from "avanza-ts";
 import { cn } from "cn";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";

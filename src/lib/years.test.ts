@@ -1,4 +1,4 @@
-import type { YearSummaryResponse } from "avanza-ts";
+import type { YearSummaryResponse } from "@kvant-dev/avanza";
 import { describe, expect, it } from "vitest";
 
 import { yearRows, yearsSince } from "@/lib/years";

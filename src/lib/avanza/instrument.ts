@@ -3,7 +3,7 @@ import {
   type FundGuide,
   type ListedInstrumentType,
   type StockInfo,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 import { avanza } from "./client";
 import { InstrumentType } from "./codes";

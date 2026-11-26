@@ -1,5 +1,5 @@
+import type { SearchHit } from "@kvant-dev/avanza";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { SearchHit } from "avanza-ts";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 

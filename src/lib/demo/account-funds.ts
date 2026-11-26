@@ -1,4 +1,4 @@
-import type { FundAnalysisResponse, FundExposure, FundView } from "avanza-ts";
+import type { FundAnalysisResponse, FundExposure, FundView } from "@kvant-dev/avanza";
 
 import { InstrumentType } from "@/lib/avanza/codes";
 

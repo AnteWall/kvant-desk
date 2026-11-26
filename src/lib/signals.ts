@@ -3,7 +3,7 @@ import type {
   InsiderTradesResponse,
   NumberOfOwnersResponse,
   ShortSellingResponse,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 import { formatCompact, formatPercent, formatPrice, formatShare } from "@/lib/format";
 import { m } from "@/lib/i18n";

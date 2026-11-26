@@ -1,6 +1,6 @@
+import type { SearchHit } from "@kvant-dev/avanza";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import type { SearchHit } from "avanza-ts";
 import { cn } from "cn";
 import { Bell, Search, SearchX } from "lucide-react";
 import { useState } from "react";

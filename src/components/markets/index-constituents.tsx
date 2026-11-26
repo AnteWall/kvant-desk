@@ -1,5 +1,5 @@
+import type { IndexConstituent } from "@kvant-dev/avanza";
 import { useQueries, useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import type { IndexConstituent } from "avanza-ts";
 
 import { Change } from "@/components/common/change";
 import { CountryFlag } from "@/components/common/country-flag";

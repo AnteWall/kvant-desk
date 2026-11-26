@@ -1,5 +1,5 @@
+import type { ChartPeriod } from "@kvant-dev/avanza";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import type { ChartPeriod } from "avanza-ts";
 import { Bell } from "lucide-react";
 import { useMemo } from "react";
 

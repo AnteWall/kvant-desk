@@ -1,5 +1,5 @@
+import type { FundPortfolioPoint } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { FundPortfolioPoint } from "avanza-ts";
 
 import { Empty } from "@/components/common/empty";
 import { StatList } from "@/components/workspace/chart/stat-list";

@@ -1,5 +1,5 @@
+import type { AlertsResponse } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { AlertsResponse } from "avanza-ts";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
@@ -48,7 +48,7 @@ const triggeredColumns = col.columns([
 const emptyText = m.alerts.table.empty;
 
 /**
- * One kind of alert, or the ones that have triggered. Read-only: avanza-ts can't create
+ * One kind of alert, or the ones that have triggered. Read-only: @kvant-dev/avanza can't create
  * alerts. Suspends while loading.
  */
 export function AlertsTable({ list }: { list: keyof AlertsResponse | "triggered" }) {

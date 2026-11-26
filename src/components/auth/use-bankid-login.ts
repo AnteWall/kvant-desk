@@ -1,5 +1,5 @@
+import type { BankIdAuthAttempt, BankIdChallenge } from "@kvant-dev/avanza";
 import { useQueryClient } from "@tanstack/react-query";
-import type { BankIdAuthAttempt, BankIdChallenge } from "avanza-ts";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { avanza, meQuery, saveSession, type User } from "@/lib/avanza/client";

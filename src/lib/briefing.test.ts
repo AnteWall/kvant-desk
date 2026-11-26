@@ -1,4 +1,4 @@
-import type { PositionListResponse, Transaction } from "avanza-ts";
+import type { PositionListResponse, Transaction } from "@kvant-dev/avanza";
 
 import type { AlertRow } from "@/lib/avanza/loose-records";
 import {

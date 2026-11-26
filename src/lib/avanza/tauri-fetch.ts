@@ -11,7 +11,7 @@ interface ProxyResponse {
 type StreamMessage = ArrayBuffer | string | null;
 
 /**
- * `fetch` for the avanza-ts SDK, routed through the Rust `avanza_fetch` command. Returns a
+ * `fetch` for the @kvant-dev/avanza SDK, routed through the Rust `avanza_fetch` command. Returns a
  * Response-like object: a real `Response` would drop Set-Cookie, which the SDK needs.
  * Push streams (`Accept: text/event-stream`) go through `avanza_stream`, which speaks the
  * HTTP/2 Avanza requires and hands the body over as it arrives; `init.signal` ends them.

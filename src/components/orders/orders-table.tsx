@@ -1,5 +1,5 @@
+import type { OrdersResponse } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { OrdersResponse } from "avanza-ts";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";

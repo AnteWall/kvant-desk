@@ -1,4 +1,4 @@
-import type { InsiderTrade } from "avanza-ts";
+import type { InsiderTrade } from "@kvant-dev/avanza";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { formatDate, formatInteger, formatPrice } from "@/lib/format";

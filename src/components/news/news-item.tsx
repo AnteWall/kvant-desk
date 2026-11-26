@@ -1,4 +1,4 @@
-import type { NewsFeedItem } from "avanza-ts";
+import type { NewsFeedItem } from "@kvant-dev/avanza";
 import { cn } from "cn";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 

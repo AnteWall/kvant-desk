@@ -134,7 +134,7 @@ third party.
 
 ## Built on
 
-- [**avanza-ts**](https://github.com/AnteWall/avanza-ts): the TypeScript Avanza client that powers all the data in this app.
+- [**@kvant-dev/avanza**](https://github.com/AnteWall/kvant-tools): the TypeScript Avanza client that powers all the data in this app.
 - [Tauri](https://tauri.app), [React](https://react.dev), [TanStack](https://tanstack.com),
   [shadcn/ui](https://ui.shadcn.com) and [Base UI](https://base-ui.com).
 

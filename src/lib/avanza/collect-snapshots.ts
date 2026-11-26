@@ -1,5 +1,5 @@
+import type { StockQuote } from "@kvant-dev/avanza";
 import type { QueryClient } from "@tanstack/react-query";
-import type { StockQuote } from "avanza-ts";
 
 import type { SnapshotRow } from "@/lib/snapshots";
 

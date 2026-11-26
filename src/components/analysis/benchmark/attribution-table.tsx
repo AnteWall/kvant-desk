@@ -1,5 +1,5 @@
+import type { InsightsPeriod } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { InsightsPeriod } from "avanza-ts";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { InstrumentLogo } from "@/components/common/instrument-logo";

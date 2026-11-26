@@ -1,4 +1,4 @@
-import type { Transaction } from "avanza-ts";
+import type { Transaction } from "@kvant-dev/avanza";
 import { expect, test } from "vitest";
 
 import { profileTrades } from "./trading-profile";

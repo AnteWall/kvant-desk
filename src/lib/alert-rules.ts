@@ -1,4 +1,4 @@
-import type { CreditInfo } from "avanza-ts";
+import type { CreditInfo } from "@kvant-dev/avanza";
 
 import { InstrumentType } from "@/lib/avanza/codes";
 import type { Holding } from "@/lib/avanza/portfolio";

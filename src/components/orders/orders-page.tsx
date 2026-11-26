@@ -11,7 +11,7 @@ import { m } from "@/lib/i18n";
 
 const skeleton = <TableSkeleton rows={6} columns={8} />;
 
-/** Every order list for the picked account(s). Read-only: avanza-ts can't place or cancel orders. */
+/** Every order list for the picked account(s). Read-only: @kvant-dev/avanza can't place or cancel orders. */
 export function OrdersPage() {
   const account = useAccount();
   return (

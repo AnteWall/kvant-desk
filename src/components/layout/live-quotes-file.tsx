@@ -1,5 +1,5 @@
+import type { WatchlistRow } from "@kvant-dev/avanza";
 import { useQueries, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
-import type { WatchlistRow } from "avanza-ts";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 

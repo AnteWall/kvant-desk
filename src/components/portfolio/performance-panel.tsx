@@ -1,5 +1,5 @@
+import type { PerformancePeriod } from "@kvant-dev/avanza";
 import { useQuery } from "@tanstack/react-query";
-import type { PerformancePeriod } from "avanza-ts";
 import { Activity, ChartLine, Gauge } from "lucide-react";
 import { useState } from "react";
 

@@ -1,6 +1,6 @@
-import type { Alert, DealItem, OrderItem, StopLoss } from "avanza-ts";
+import type { Alert, DealItem, OrderItem, StopLoss } from "@kvant-dev/avanza";
 
-// avanza-ts types orders, deals and alerts as loose records: no response with items was ever
+// @kvant-dev/avanza types orders, deals and alerts as loose records: no response with items was ever
 // captured. These read the field names Avanza's web app uses, trying the known alternatives, so
 // a renamed field shows "–" instead of breaking the table.
 // shortcut: field names are best guesses; pin them down once a real response is captured.

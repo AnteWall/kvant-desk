@@ -22,7 +22,7 @@ import type {
   StockInfo,
   StockQuote,
   TradingOrderbook,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 import { InstrumentType } from "@/lib/avanza/codes";
 import type { StockDetails } from "@/lib/avanza/stock-details";

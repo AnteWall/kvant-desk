@@ -1,5 +1,5 @@
+import type { PerformancePeriod } from "@kvant-dev/avanza";
 import { useQuery, useSuspenseQueries } from "@tanstack/react-query";
-import type { PerformancePeriod } from "avanza-ts";
 import { cn } from "cn";
 import { useState } from "react";
 

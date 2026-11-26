@@ -3,7 +3,7 @@ import {
   type ChartPeriod,
   type PerformancePeriod,
   performancePeriods,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 // Visual blocks in the assistant's answers: a fenced ```chart or ```instrument block holding a
 // small JSON spec. The app draws them from its own data, so a chart never shows a number the

@@ -1,5 +1,5 @@
+import type { PerformancePeriod } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { PerformancePeriod } from "avanza-ts";
 
 import { PriceChart } from "@/components/common/price-chart";
 import { portfolioChartQuery } from "@/lib/avanza/queries";

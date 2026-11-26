@@ -14,7 +14,7 @@ import type {
   ThemeStocksResponse,
   Watchlist,
   WatchlistRow,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 import { InstrumentType, OverviewWidget } from "@/lib/avanza/codes";
 

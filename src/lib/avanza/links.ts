@@ -10,7 +10,7 @@ export function slug(name: string) {
 }
 
 /**
- * Avanza's own order page for an instrument, since avanza-ts can't place orders.
+ * Avanza's own order page for an instrument, since @kvant-dev/avanza can't place orders.
  * `volume` prefills the share count (Avanza's order page reads `?volume=`; price always comes
  * from its live quote). The fund order page reads no prefill params, so funds ignore it.
  * shortcut: URL patterns copied from avanza.se by hand.

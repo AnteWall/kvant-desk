@@ -1,5 +1,5 @@
+import type { PriceTargets } from "@kvant-dev/avanza";
 import { useQueries, useSuspenseQuery, type UseQueryResult } from "@tanstack/react-query";
-import type { PriceTargets } from "avanza-ts";
 import { useMemo } from "react";
 
 import { Change } from "@/components/common/change";

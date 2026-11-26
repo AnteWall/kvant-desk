@@ -5,7 +5,7 @@ import {
   type PriceChartResponse,
   type StockQuote,
   type WatchlistRow,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 import { toast } from "sonner";
 
 import {

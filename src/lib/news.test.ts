@@ -1,4 +1,4 @@
-import type { NewsFeedItem } from "avanza-ts";
+import type { NewsFeedItem } from "@kvant-dev/avanza";
 
 import { eventDay, eventGroup, groupNews, headline, newsTime, weeksAhead } from "./news";
 

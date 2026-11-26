@@ -1,4 +1,4 @@
-import type { CalendarResponse, NewsFeedItem, NewsFeedOrderbook } from "avanza-ts";
+import type { CalendarResponse, NewsFeedItem, NewsFeedOrderbook } from "@kvant-dev/avanza";
 
 import { formatAs, formatDate, formatPrice, formatTime } from "@/lib/format";
 import { m } from "@/lib/i18n";

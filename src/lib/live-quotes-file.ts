@@ -1,4 +1,4 @@
-import type { WatchlistRow } from "avanza-ts";
+import type { WatchlistRow } from "@kvant-dev/avanza";
 
 import { m } from "@/lib/i18n";
 

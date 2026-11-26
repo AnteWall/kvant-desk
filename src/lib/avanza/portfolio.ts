@@ -1,4 +1,4 @@
-import type { PositionListResponse, StockPositionKeyRatiosResponse } from "avanza-ts";
+import type { PositionListResponse, StockPositionKeyRatiosResponse } from "@kvant-dev/avanza";
 
 import { m } from "@/lib/i18n";
 

@@ -1,4 +1,4 @@
-import type { Dividend, UpcomingDividend } from "avanza-ts";
+import type { Dividend, UpcomingDividend } from "@kvant-dev/avanza";
 
 import type { Holding } from "@/lib/avanza/portfolio";
 

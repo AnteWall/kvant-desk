@@ -1,5 +1,5 @@
+import type { OverviewChartResponse } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import type { OverviewChartResponse } from "avanza-ts";
 import { cn } from "cn";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

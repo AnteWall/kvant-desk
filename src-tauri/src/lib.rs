@@ -30,7 +30,7 @@ struct ProxyResponse {
 #[derive(Default)]
 struct Streams(Mutex<HashMap<u32, JoinHandle<()>>>);
 
-/// Proxies the avanza-ts SDK's requests: the webview can't reach avanza.se (CORS) and
+/// Proxies the @kvant-dev/avanza SDK's requests: the webview can't reach avanza.se (CORS) and
 /// browser `Response` objects hide Set-Cookie, which the SDK needs to keep its session.
 #[tauri::command]
 async fn avanza_fetch(

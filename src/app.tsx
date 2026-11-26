@@ -1,6 +1,6 @@
+import { AvanzaHttpError } from "@kvant-dev/avanza";
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
-import { AvanzaHttpError } from "avanza-ts";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 

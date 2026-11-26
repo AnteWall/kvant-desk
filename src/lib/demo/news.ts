@@ -4,7 +4,7 @@ import type {
   NewsArticle,
   NewsFeedItem,
   NewsFeedResponse,
-} from "avanza-ts";
+} from "@kvant-dev/avanza";
 
 import { HOLDINGS } from "./portfolio";
 import { get, type Route } from "./route";
