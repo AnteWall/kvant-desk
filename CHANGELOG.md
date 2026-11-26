@@ -1,6 +1,12 @@
 # Changelog
 
-What changed in each AvanzaDesk release. Generated from commit messages by git-cliff.
+What changed in each KvantDesk release. Generated from commit messages by git-cliff.
+
+## 0.8.0 (2026-11-26)
+
+### New
+
+- **Breaking:** The app is now KvantDesk, with a new logo and a violet theme
 
 ## 0.7.0 (2026-11-09)
 
