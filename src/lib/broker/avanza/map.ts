@@ -5,7 +5,7 @@ import { InstrumentType } from "@/lib/avanza/codes";
 
 import { accountId, AccountKind, type Account, type Position } from "../model/account";
 import { InstrumentKind, parseISIN } from "../model/instrument";
-import type { LoginId } from "../model/login";
+import { Broker, type LoginId } from "../model/login";
 import { money } from "../model/money";
 import { instrumentId } from "../registry";
 
@@ -23,6 +23,10 @@ const kinds: Record<string, InstrumentKind> = {
   [InstrumentType.Bond]: InstrumentKind.Bond,
 };
 
+/** Avanza's instrument type code for a kind, for its market data calls. */
+export const avanzaType = (kind: InstrumentKind) =>
+  Object.keys(kinds).find((type) => kinds[type] === kind);
+
 /** Avanza's account type code → tax wrapper. Prefixes, since Avanza has variants (`…_BARN`). */
 export function accountKind(type: string): AccountKind {
   if (type.startsWith("INVESTERINGSSPARKONTO")) return AccountKind.Isk;
@@ -39,6 +43,7 @@ export function toAccount(a: TotalValuesAccount, login: LoginId): Account {
   return {
     id: accountId(login, a.info.id),
     loginId: login,
+    broker: Broker.Avanza,
     number: a.info.id,
     name: a.info.name,
     kind: accountKind(a.info.type),
@@ -62,12 +67,19 @@ export function toPosition(p: AvanzaPosition, login: LoginId): Position {
   // instrument id is the next best Avanza id.
   const avanzaId = ob?.id ?? `instrument:${instrument.id ?? instrument.name}`;
   return {
+    id: p.id,
     accountId: accountId(login, p.account.id),
     instrument: instrumentId({ isin, brokerIds: { avanza: avanzaId } }),
     isin,
     name: instrument.name,
     kind: kinds[instrument.type] ?? InstrumentKind.Other,
-    listing: ob ? { currency: instrument.currency, brokerIds: { avanza: ob.id } } : undefined,
+    listing: ob
+      ? {
+          country: ob.flagCode ?? undefined,
+          currency: instrument.currency,
+          brokerIds: { avanza: ob.id },
+        }
+      : undefined,
     volume: new Big(p.volume.value),
     value: money(p.value.value, SEK),
     // Transferred-in positions come with a cost of 0, which isn't a real cost.

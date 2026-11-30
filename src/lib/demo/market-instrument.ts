@@ -735,14 +735,15 @@ const FUND_HOLDINGS = [
 
 function fundGuide(i: DemoInstrument): FundGuide {
   const dev = (days: number) => round(returnOver(i, days) * 100, 2);
-  const point = (name: string, y: number) => ({
+  // Countries carry their code like Avanza's own fund data, so they merge with direct holdings.
+  const point = (name: string, y: number, countryCode: string | null = null) => ({
     name,
     y,
     previousY: y,
     deltaRank: null,
     type: null,
     currency: null,
-    countryCode: null,
+    countryCode,
     isin: null,
     orderbookId: null,
   });
@@ -770,12 +771,12 @@ function fundGuide(i: DemoInstrument): FundGuide {
     developmentThreeYears: dev(756),
     developmentFiveYears: dev(1260),
     countryChartData: swedish
-      ? [point("Sverige", 92.4), point("Finland", 4.1), point("Danmark", 3.5)]
+      ? [point("Sverige", 92.4, "SE"), point("Finland", 4.1, "FI"), point("Danmark", 3.5, "DK")]
       : [
-          point("USA", 64.2),
-          point("Japan", 5.8),
-          point("Storbritannien", 3.9),
-          point("Kanada", 3.1),
+          point("USA", 64.2, "US"),
+          point("Japan", 5.8, "JP"),
+          point("Storbritannien", 3.9, "GB"),
+          point("Kanada", 3.1, "CA"),
           point("Övriga", 23.0),
         ],
     holdingChartData: (swedish

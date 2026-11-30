@@ -1,6 +1,9 @@
 export const Broker = { Avanza: "avanza" } as const;
 export type Broker = (typeof Broker)[keyof typeof Broker];
 
+/** Brand names, the same in every language. */
+export const brokerNames: Record<Broker, string> = { avanza: "Avanza" };
+
 /** `<broker>:<customer>`. A user can be signed in to several brokers, or twice at one. */
 export type LoginId = string & { readonly __brand: "LoginId" };
 

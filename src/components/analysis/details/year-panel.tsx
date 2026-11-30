@@ -1,9 +1,9 @@
 import { useState } from "react";
 
+import { YearSummary } from "@/components/analysis/details/year-summary";
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { Segmented } from "@/components/common/segmented";
 import { TableSkeleton } from "@/components/common/table-skeleton";
-import { YearSummary } from "@/components/portfolio/year-summary";
 import { m } from "@/lib/i18n";
 
 const thisYear = new Date().getFullYear();

@@ -8,6 +8,7 @@ export const analysis: Messages["analysis"] = {
     tax: "Skatt & avgifter",
     overlap: "Fondöverlapp",
     profile: "Handelsprofil",
+    details: "Detaljer",
   },
   benchmark: {
     versus: "Mot marknaden",

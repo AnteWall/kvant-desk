@@ -1,8 +1,9 @@
 import { useState } from "react";
 
+import { useSetScope } from "@/components/layout/use-set-scope";
 import { GroupMenuItems } from "@/components/portfolio/holdings/group-menu-items";
 import { GroupNameDialog } from "@/components/portfolio/holdings/group-name-dialog";
-import { createGroup, setGroupId } from "@/lib/groups";
+import { createGroup } from "@/lib/groups";
 import { m } from "@/lib/i18n";
 
 /**
@@ -12,6 +13,7 @@ import { m } from "@/lib/i18n";
  */
 export function useGroupMenu() {
   const [newGroupKeys, setNewGroupKeys] = useState<string[]>();
+  const setScope = useSetScope();
   return {
     menu: (keys: string[]) => (
       <GroupMenuItems keys={keys} onNewGroup={() => setNewGroupKeys(keys)} />
@@ -20,7 +22,7 @@ export function useGroupMenu() {
       <GroupNameDialog
         open={Boolean(newGroupKeys)}
         title={m.portfolio.groups.newTitle}
-        onSubmit={(name) => setGroupId(createGroup(name, newGroupKeys ?? []))}
+        onSubmit={(name) => setScope({ group: createGroup(name, newGroupKeys ?? []) })}
         onClose={() => setNewGroupKeys(undefined)}
       />
     ),

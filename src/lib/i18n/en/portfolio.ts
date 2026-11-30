@@ -14,33 +14,14 @@ export const portfolio = {
     all: "All",
   },
   overview: {
-    showing: "Showing",
-    groupValue: (group: string) => `${group} value`,
     totalValue: "Total value",
-    inHoldings: "In holdings",
-    inHoldingsHint: "What your stocks and funds are worth right now, without cash.",
     gain: "Gain since you bought",
     gainHint:
       "What your holdings are worth now minus what you paid for them. It becomes real when you sell (also called unrealized P/L).",
-    dividendsPerYear: "Dividends per year",
-    dividendsPerYearHint:
-      "Roughly what your stocks would pay you in a year at today's dividend yields.",
-    onCost: (up: boolean, share: ReactNode) => [
-      `Your holdings are ${up ? "up" : "down"} `,
-      share,
-      " on what you paid. ",
-    ],
-    biggest: (name: ReactNode, share: ReactNode) => [
-      "Your biggest holding is ",
-      name,
-      ", at ",
-      share,
-      " of your money.",
-    ],
   },
   page: { loading: "your portfolio" },
   performance: {
-    tabs: { performance: "Performance", today: "Today", ratios: "Key ratios" },
+    tabs: { today: "Today", ratios: "Key ratios" },
     loading: {
       performance: "your performance",
       today: "today's development",
@@ -190,16 +171,108 @@ export const portfolio = {
   },
   // Holding groups by Avanza instrument type.
   unclassified: "Unclassified",
-  instrumentTypes: {
-    STOCK: "Stocks",
-    FUND: "Funds",
-    EXCHANGE_TRADED_FUND: "ETFs",
-    CERTIFICATE: "Certificates",
-    WARRANT: "Warrants",
-    BOND: "Bonds",
-    OPTION: "Options",
-    FUTURE_FORWARD: "Futures",
-    PREMIUM_BOND: "Premium bonds",
-    EQUITY_LINKED_BOND: "Structured products",
-  } as Record<string, string>,
+  /** The simple view: big picture in plain words. */
+  simple: {
+    /** "Your money has grown 14,8 % this year: +237 240 kr." */
+    grew: (up: boolean, share: ReactNode, amount: ReactNode, period: string) => [
+      `Your money has ${up ? "grown" : "shrunk"} `,
+      share,
+      ` ${period}: `,
+      amount,
+      ".",
+    ],
+    periods: {
+      "1m": "over the last month",
+      "3m": "over the last three months",
+      ytd: "this year",
+      "1y": "over the last year",
+      "3y": "over the last three years",
+      "5y": "over the last five years",
+      all: "since you started",
+    } as Record<string, string>,
+    putIn: "Money you put in",
+    putInHint:
+      "What you'd have if nothing had grown: the value at the start plus what you deposited, minus withdrawals. The gap up to the value line is what your money earned.",
+    why: "Why?",
+    today: {
+      calm: "A quiet day: nothing moved much.",
+      sinceVisit: "Since your last visit",
+    },
+    coming: {
+      title: "Coming up",
+      dividends: "Dividends, next 3 months",
+      noDividends: "None due in the next 3 months.",
+      nothing: "Nothing planned in the next two weeks.",
+    },
+    health: {
+      title: "Health check",
+      hint: "Observations about how your money is spread, not advice. A violet dot is fine, amber is worth a look, red stands out.",
+      concentration: (ok: boolean, name: string, share: string) =>
+        ok ? `No single holding dominates (largest ${share})` : `${name} is ${share} of your money`,
+      spread: (ok: boolean, n: number) =>
+        ok ? `${n} holdings, well spread` : `Only ${n} holdings`,
+      cash: (ok: boolean, share: string) =>
+        ok ? `Little cash lying idle (${share})` : `${share} in cash, not invested`,
+      fees: (amount: string, share: string) => `Fund fees about ${amount} kr a year (${share})`,
+    },
+    money: {
+      title: "Where your money is",
+      countries: "Mostly in",
+      details: "Details",
+      detailsHint: "Pick a slice to see the holdings in it.",
+    },
+    holdings: { title: "Your holdings" },
+    ask: {
+      overview: (period: string) =>
+        `Explain in plain words how my portfolio has done ${period} and what drove it.`,
+      today:
+        "What's happening in my portfolio today, and why are my biggest movers moving? Keep it simple.",
+      coming:
+        "What's coming up for my holdings in the next weeks (reports, dividends), and what should I know about it? Keep it simple.",
+      health:
+        "Look at how my portfolio is spread: biggest holdings, number of holdings, cash and fund fees. What stands out, in plain words? Observations only, no buy or sell advice.",
+      money:
+        "Explain where my money is invested (asset types, countries, sectors) in plain words, and what that means for risk.",
+    },
+  },
+  /** Labels for `InstrumentKind`. */
+  kinds: {
+    stock: "Stocks",
+    fund: "Funds",
+    etf: "ETFs",
+    certificate: "Certificates",
+    warrant: "Warrants",
+    option: "Options",
+    future: "Futures",
+    bond: "Bonds",
+    index: "Indices",
+    other: "Other",
+  },
+  table: {
+    open: (name: string) => `Open ${name} in the workspace`,
+    /** A fund's part inside the filters: "63,0 % in USA". */
+    exposure: (share: string, what: string) => `${share} in ${what}`,
+    count: (n: number) => (n === 1 ? "1 holding" : `${n} holdings`),
+  },
+  groupBy: {
+    label: "Group by",
+    none: "No grouping",
+    dimensions: {
+      sector: "Sector / type",
+      country: "Country",
+      kind: "Asset type",
+      currency: "Currency",
+      account: "Account",
+      broker: "Broker",
+    },
+  },
+  filters: {
+    remove: (label: string) => `Remove the filter ${label}`,
+    clear: "Clear filters",
+    empty: "Nothing here matches these filters.",
+  },
+  lens: {
+    performance: "Performance",
+    dimension: "Allocation by",
+  },
 };

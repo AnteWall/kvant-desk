@@ -11,7 +11,7 @@ export const layout = {
     },
     portfolio: {
       label: "Portfolio",
-      description: "Your holdings, accounts, performance, dividends and transactions.",
+      description: "What you hold across your accounts, how it has done, and where your money is.",
     },
     markets: {
       label: "Markets",
@@ -54,7 +54,7 @@ export const layout = {
     suggestFeature: "Suggest a feature",
     signOut: "Sign out",
   },
-  accounts: { all: "All accounts", one: "One account" },
+  accounts: { all: "All accounts", one: "One account", list: "Accounts", groups: "Groups" },
   dailyPerformance: {
     changeToday: "Your portfolio's change today",
     changeOn: (session: string) => `Your portfolio's change on the last trading day (${session})`,

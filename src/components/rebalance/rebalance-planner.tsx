@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { useAssistantEnabled } from "@/components/ai/use-assistant-enabled";
 import { InfoTip } from "@/components/common/info-tip";
 import { Segmented } from "@/components/common/segmented";
-import { GroupPicker } from "@/components/portfolio/holdings/group-picker";
 import { AddInstrument } from "@/components/rebalance/add-instrument";
 import { BuyingPowerMenu } from "@/components/rebalance/buying-power-menu";
 import { OrdersTable } from "@/components/rebalance/orders-table";
@@ -122,10 +121,7 @@ export function RebalancePlanner() {
         title={m.rebalance.setup.title}
         description={m.rebalance.setup.description}
       >
-        <div className="grid grid-cols-5 gap-4 p-3">
-          <PlanField label={m.rebalance.setup.holdings} tip={m.rebalance.setup.holdingsTip}>
-            <GroupPicker />
-          </PlanField>
+        <div className="grid grid-cols-4 gap-4 p-3">
           <PlanField label={m.rebalance.setup.newMoney} tip={m.rebalance.setup.newMoneyTip}>
             <span className="flex gap-1">
               <span className="min-w-0 flex-1">

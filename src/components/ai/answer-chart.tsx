@@ -1,9 +1,9 @@
 import type { ChartPeriod, PerformancePeriod } from "@kvant-dev/avanza";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
+import { PortfolioChart } from "@/components/ai/portfolio-chart";
 import { Change } from "@/components/common/change";
 import { type ChartPoint, PriceChart } from "@/components/common/price-chart";
-import { PortfolioChart } from "@/components/portfolio/portfolio-chart";
 import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import type { AnswerBlock } from "@/lib/ai/blocks";
 import { InstrumentType } from "@/lib/avanza/codes";

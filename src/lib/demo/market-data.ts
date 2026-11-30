@@ -3,7 +3,7 @@ import { TZDate } from "@date-fns/tz";
 import { InstrumentType } from "@/lib/avanza/codes";
 
 import { rng, round, seedOf, walk } from "./random";
-import { type DemoInstrument, FX, INDICES, INSTRUMENTS } from "./universe";
+import { type DemoInstrument, FX, INSTRUMENTS } from "./universe";
 
 // Shared market math for the demo fixtures: who an orderbook id is, its price history (daily
 // and intraday, always ending at the universe's price) and derived numbers like owners.
@@ -132,9 +132,6 @@ export const stocks = () => ALL.filter((i) => i.type === InstrumentType.Stock);
 
 /** Something with a price history: an instrument or an index. */
 export type Priced = { orderbookId: string; price: number; change: number; country: string };
-
-export const asPriced = (orderbookId: string): Priced | undefined =>
-  findInstrument(orderbookId) ?? INDICES.find((i) => i.orderbookId === orderbookId);
 
 export const prevClose = (p: Priced) => p.price / (1 + p.change);
 

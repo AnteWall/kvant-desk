@@ -13,33 +13,14 @@ export const portfolio: Messages["portfolio"] = {
     all: "Max",
   },
   overview: {
-    showing: "Visar",
-    groupValue: (group) => `Värde ${group}`,
     totalValue: "Totalt värde",
-    inHoldings: "I innehav",
-    inHoldingsHint: "Vad dina aktier och fonder är värda just nu, utan likvida medel.",
     gain: "Vinst sedan köp",
     gainHint:
       "Vad dina innehav är värda nu minus vad du betalade för dem. Den blir verklig först när du säljer (orealiserad vinst eller förlust).",
-    dividendsPerYear: "Utdelningar per år",
-    dividendsPerYearHint:
-      "Ungefär vad dina aktier skulle ge dig på ett år med dagens direktavkastning.",
-    onCost: (up, share) => [
-      `Dina innehav har ${up ? "ökat" : "minskat"} `,
-      share,
-      " jämfört med vad du betalade. ",
-    ],
-    biggest: (name, share) => [
-      "Ditt största innehav är ",
-      name,
-      ", med ",
-      share,
-      " av dina pengar.",
-    ],
   },
   page: { loading: "din portfölj" },
   performance: {
-    tabs: { performance: "Utveckling", today: "Idag", ratios: "Nyckeltal" },
+    tabs: { today: "Idag", ratios: "Nyckeltal" },
     loading: {
       performance: "din utveckling",
       today: "dagens utveckling",
@@ -190,16 +171,107 @@ export const portfolio: Messages["portfolio"] = {
   },
   // Holding groups by Avanza instrument type.
   unclassified: "Oklassificerat",
-  instrumentTypes: {
-    STOCK: "Aktier",
-    FUND: "Fonder",
-    EXCHANGE_TRADED_FUND: "ETF:er",
-    CERTIFICATE: "Certifikat",
-    WARRANT: "Warranter",
-    BOND: "Obligationer",
-    OPTION: "Optioner",
-    FUTURE_FORWARD: "Terminer",
-    PREMIUM_BOND: "Premieobligationer",
-    EQUITY_LINKED_BOND: "Strukturerade produkter",
+  simple: {
+    grew: (up, share, amount, period) => [
+      `Dina pengar har ${up ? "växt" : "minskat"} `,
+      share,
+      ` ${period}: `,
+      amount,
+      ".",
+    ],
+    periods: {
+      "1m": "senaste månaden",
+      "3m": "senaste tre månaderna",
+      ytd: "i år",
+      "1y": "senaste året",
+      "3y": "senaste tre åren",
+      "5y": "senaste fem åren",
+      all: "sedan start",
+    },
+    putIn: "Pengar du satt in",
+    putInHint:
+      "Vad du hade haft om inget hade växt: värdet vid start plus dina insättningar, minus uttag. Gapet upp till värdelinjen är vad dina pengar har tjänat.",
+    why: "Varför?",
+    today: {
+      calm: "En lugn dag: inget har rört sig mycket.",
+      sinceVisit: "Sedan ditt senaste besök",
+    },
+    coming: {
+      title: "På gång",
+      dividends: "Utdelningar, kommande 3 månader",
+      noDividends: "Inga de kommande 3 månaderna.",
+      nothing: "Inget planerat de kommande två veckorna.",
+    },
+    health: {
+      title: "Hälsokoll",
+      hint: "Iakttagelser om hur dina pengar är fördelade, inga råd. Lila är bra, gult är värt en titt, rött sticker ut.",
+      concentration: (ok, name, share) =>
+        ok
+          ? `Inget enskilt innehav dominerar (största ${share})`
+          : `${name} är ${share} av dina pengar`,
+      spread: (ok, n) => (ok ? `${n} innehav, väl spritt` : `Bara ${n} innehav`),
+      cash: (ok, share) =>
+        ok
+          ? `Lite pengar ligger outnyttjade (${share})`
+          : `${share} i likvida medel, inte investerat`,
+      fees: (amount, share) => `Fondavgifter runt ${amount} kr om året (${share})`,
+    },
+    money: {
+      title: "Var dina pengar finns",
+      countries: "Mest i",
+      details: "Detaljer",
+      detailsHint: "Välj en del för att se innehaven i den.",
+    },
+    holdings: { title: "Dina innehav" },
+    ask: {
+      overview: (period) =>
+        `Förklara enkelt hur min portfölj har gått ${period} och vad som drev det.`,
+      today:
+        "Vad händer i min portfölj idag, och varför rör sig de som rör sig mest? Håll det enkelt.",
+      coming:
+        "Vad är på gång för mina innehav de kommande veckorna (rapporter, utdelningar), och vad bör jag veta? Håll det enkelt.",
+      health:
+        "Titta på hur min portfölj är fördelad: största innehav, antal innehav, likvida medel och fondavgifter. Vad sticker ut, enkelt förklarat? Bara iakttagelser, inga köp- eller säljråd.",
+      money:
+        "Förklara enkelt var mina pengar är investerade (tillgångsslag, länder, branscher) och vad det betyder för risken.",
+    },
+  },
+  kinds: {
+    stock: "Aktier",
+    fund: "Fonder",
+    etf: "ETF:er",
+    certificate: "Certifikat",
+    warrant: "Warranter",
+    option: "Optioner",
+    future: "Terminer",
+    bond: "Obligationer",
+    index: "Index",
+    other: "Övrigt",
+  },
+  table: {
+    open: (name) => `Öppna ${name} i arbetsytan`,
+    exposure: (share, what) => `${share} i ${what}`,
+    count: (n) => (n === 1 ? "1 innehav" : `${n} innehav`),
+  },
+  groupBy: {
+    label: "Gruppera efter",
+    none: "Ingen gruppering",
+    dimensions: {
+      sector: "Bransch / typ",
+      country: "Land",
+      kind: "Tillgångsslag",
+      currency: "Valuta",
+      account: "Konto",
+      broker: "Mäklare",
+    },
+  },
+  filters: {
+    remove: (label) => `Ta bort filtret ${label}`,
+    clear: "Rensa filter",
+    empty: "Inget här matchar filtren.",
+  },
+  lens: {
+    performance: "Utveckling",
+    dimension: "Fördelning efter",
   },
 };

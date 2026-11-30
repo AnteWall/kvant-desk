@@ -12,9 +12,6 @@ export const rebalance = {
   setup: {
     title: "What to rebalance",
     description: "Which holdings, how much new money, and how closely to follow the targets.",
-    holdings: "Holdings",
-    holdingsTip:
-      "Rebalance everything, or only one of your groups (make groups by right-clicking rows below or on the Portfolio page). Each group keeps its own targets.",
     newMoney: "New money",
     newMoneyTip:
       "Cash you're adding, such as this month's savings. It's counted into the total before targets are applied and spent on what is below target. Leave it empty to rebalance what you already have.",

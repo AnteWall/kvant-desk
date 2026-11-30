@@ -1,13 +1,13 @@
 import { ChatToggle } from "@/components/ai/chat-toggle";
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { Skeleton } from "@/components/common/skeleton";
-import { AccountPicker } from "@/components/layout/account-picker";
 import { AppLogo } from "@/components/layout/app-logo";
 import { DailyPerformance } from "@/components/layout/daily-performance";
 import { HistoryButtons } from "@/components/layout/history-buttons";
 import { IndexTicker } from "@/components/layout/index-ticker";
 import { InstrumentSearch } from "@/components/layout/instrument-search";
 import { PrivacyToggle } from "@/components/layout/privacy-toggle";
+import { ScopePicker } from "@/components/layout/scope-picker";
 import { useInAppFrame } from "@/components/layout/window/use-in-app-frame";
 import { WindowControls } from "@/components/layout/window/window-controls";
 import { m } from "@/lib/i18n";
@@ -44,7 +44,7 @@ export function TopBar({
       <HistoryButtons />
       {divider}
       <div className="flex shrink-0 items-center gap-2">
-        <AccountPicker />
+        <ScopePicker />
         <AsyncBoundary
           what={m.layout.dailyPerformance.what}
           fallback={<Skeleton className="h-7 w-64" />}

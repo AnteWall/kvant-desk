@@ -86,7 +86,7 @@ describe("avanza broker", () => {
         position(
           "apple",
           "US0378331005",
-          { id: "5", quote: { latest: amount(9.5, "USD") } },
+          { id: "5", flagCode: "US", quote: { latest: amount(9.5, "USD") } },
           {
             acquiredValue: amount(800),
             averageAcquiredPriceInstrumentCurrency: amount(7.5, "USD"),
@@ -99,7 +99,7 @@ describe("avanza broker", () => {
         instrument: "isin:US0378331005",
         isin: "US0378331005",
         kind: "stock",
-        listing: { currency: "USD", brokerIds: { avanza: "5" } },
+        listing: { country: "US", currency: "USD", brokerIds: { avanza: "5" } },
       });
       expect(p.cost?.amount.toNumber()).toBe(800);
       expect(p.today?.amount.toNumber()).toBe(20);

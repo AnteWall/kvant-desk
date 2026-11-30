@@ -12,9 +12,6 @@ export const rebalance: Messages["rebalance"] = {
   setup: {
     title: "Vad ska ombalanseras",
     description: "Vilka innehav, hur mycket nya pengar och hur nära målen du vill ligga.",
-    holdings: "Innehav",
-    holdingsTip:
-      "Ombalansera allt, eller bara en av dina grupper (skapa grupper genom att högerklicka på rader nedan eller på Portfölj-sidan). Varje grupp har sina egna målvikter.",
     newMoney: "Nya pengar",
     newMoneyTip:
       "Pengar du sätter in, till exempel månadens sparande. De räknas in i totalen innan målvikterna tillämpas och går till det som ligger under sitt mål. Lämna tomt för att ombalansera det du redan har.",

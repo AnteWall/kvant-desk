@@ -7,7 +7,7 @@ import {
   type RowData,
 } from "@tanstack/react-table";
 import { cn } from "cn";
-import { Copy, FileDown } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, FileDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type * as React from "react";
 import { toast } from "sonner";
@@ -35,6 +35,9 @@ type DataTableColumnMeta = {
   /** Extra classes for the header cell, e.g. to hide the column in a narrow container. */
   headerClassName?: string;
 };
+
+/** Which column a table is sorted by, and which way. */
+export type TableSort = { column: string; desc: boolean };
 
 const features = tableFeatures({ columnMeta: metaHelper<DataTableColumnMeta>() });
 type Features = typeof features;
@@ -83,6 +86,10 @@ export function DataTable<TData extends RowData>({
   onRowHover,
   askAbout,
   rowMenu,
+  rowClassName,
+  sort,
+  onSort,
+  className,
 }: {
   // oxlint-disable-next-line no-explicit-any -- columns mix value types per accessor.
   columns: ColumnDef<Features, TData, any>[];
@@ -97,6 +104,16 @@ export function DataTable<TData extends RowData>({
   askAbout?: (row: TData) => ContextItem | undefined;
   /** More right-click items, acting on the selected rows. */
   rowMenu?: (rows: TData[]) => React.ReactNode;
+  /** Extra classes per row, e.g. for section and nested rows. */
+  rowClassName?: (row: TData) => string | undefined;
+  /**
+   * Makes headers sort buttons; the caller orders `data` (so it can keep nested rows with their
+   * parents). `sort` marks the active column.
+   */
+  sort?: TableSort;
+  onSort?: (column: string) => void;
+  /** Classes for the table, e.g. to restyle its rows for a calmer page. */
+  className?: string;
 }) {
   const table = useTable({ features, columns, data, getRowId });
   const tableRef = useRef<HTMLTableElement>(null);
@@ -135,6 +152,7 @@ export function DataTable<TData extends RowData>({
           className={cn(
             "outline-none select-none focus-visible:bg-muted [&_input]:select-text",
             onRowClick && "cursor-pointer",
+            rowClassName?.(row.original),
           )}
           onContextMenu={() => {
             if (askAbout) setAsked(askAbout(row.original));
@@ -215,19 +233,58 @@ export function DataTable<TData extends RowData>({
 
   const extra = rowMenu && selectedRows.length > 0 && rowMenu(selectedRows);
   return (
-    <Table ref={tableRef}>
+    <Table ref={tableRef} className={className}>
       <TableHeader>
         {table.getHeaderGroups().map((group) => (
           <TableRow key={group.id}>
             {group.headers.map((header) => (
               <TableHead
                 key={header.id}
+                aria-sort={
+                  sort?.column === header.column.id
+                    ? sort.desc
+                      ? "descending"
+                      : "ascending"
+                    : undefined
+                }
                 className={cn(
                   header.column.columnDef.meta?.align === "end" && "text-right",
                   header.column.columnDef.meta?.headerClassName,
                 )}
               >
-                {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                {header.isPlaceholder ? null : onSort ? (
+                  // A span, not a button: headers like `infoHeader` hold a button of their own,
+                  // whose clicks stay theirs.
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => {
+                      if (!(e.target as Element).closest("button")) onSort(header.column.id);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " "))
+                        return;
+                      e.preventDefault();
+                      onSort(header.column.id);
+                    }}
+                    className={cn(
+                      "cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "hover:text-foreground inline-flex items-center gap-1 transition-colors duration-150 ease-out-quint",
+                      header.column.columnDef.meta?.align === "end" && "flex-row-reverse",
+                      sort?.column === header.column.id && "text-foreground",
+                    )}
+                  >
+                    <table.FlexRender header={header} />
+                    {sort?.column === header.column.id &&
+                      (sort.desc ? (
+                        <ArrowDown className="size-3" aria-hidden />
+                      ) : (
+                        <ArrowUp className="size-3" aria-hidden />
+                      ))}
+                  </span>
+                ) : (
+                  <table.FlexRender header={header} />
+                )}
               </TableHead>
             ))}
           </TableRow>

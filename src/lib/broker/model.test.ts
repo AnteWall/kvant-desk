@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { accountId, accountNumber } from "./model/account";
 import { parseISIN, type ISIN } from "./model/instrument";
+import { loginId } from "./model/login";
 import { money, sum } from "./model/money";
 import { instrumentId } from "./registry";
 
@@ -14,6 +16,13 @@ describe("parseISIN", () => {
     expect(parseISIN("US0378331006")).toBeUndefined();
     expect(parseISIN("SE000010865")).toBeUndefined();
     expect(parseISIN(null)).toBeUndefined();
+  });
+});
+
+describe("accountNumber", () => {
+  test("reads the broker's number from an id, and a bare number from old settings as is", () => {
+    expect(accountNumber(accountId(loginId("avanza", "9"), "9001001"))).toBe("9001001");
+    expect(accountNumber("9001001")).toBe("9001001");
   });
 });
 

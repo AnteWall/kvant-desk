@@ -5,10 +5,10 @@ import { tooltip } from "@tanstack/charts/tooltip";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
+import { LegendRow as Row } from "@/components/analysis/details/intraday/legend-row";
+import { LinePresets } from "@/components/analysis/details/intraday/line-presets";
 import { crosshairLabel } from "@/components/common/price-chart";
 import { Skeleton } from "@/components/common/skeleton";
-import { LegendRow as Row } from "@/components/portfolio/intraday/legend-row";
-import { LinePresets } from "@/components/portfolio/intraday/line-presets";
 import { useHoldings } from "@/components/portfolio/use-holdings";
 import { getAccount } from "@/lib/account";
 import { InstrumentType, TransactionSide } from "@/lib/avanza/codes";

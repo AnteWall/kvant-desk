@@ -8,6 +8,7 @@ export const analysis = {
     tax: "Tax & fees",
     overlap: "Fund overlap",
     profile: "Trading profile",
+    details: "Details",
   },
   benchmark: {
     versus: "Versus the market",

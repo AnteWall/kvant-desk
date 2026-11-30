@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useRouterState, useSearch } from "@tanstack/react-router";
+import { useCallback } from "react";
 
 import { InstrumentType } from "@/lib/avanza/codes";
 import { marketplaceQuery, watchlistsQuery } from "@/lib/avanza/queries";
@@ -18,8 +19,11 @@ export function useFocusedInstrument(): Focus | undefined {
 export function useFocusInstrument() {
   const navigate = useNavigate();
   const popout = useRouterState({ select: (s) => s.location.pathname === "/popout" });
-  return (ob: string, type?: string) =>
-    void navigate({ to: popout ? "/popout" : "/", search: { ob, type } });
+  return useCallback(
+    (ob: string, type?: string) =>
+      void navigate({ to: popout ? "/popout" : "/", search: { ob, type } }),
+    [navigate, popout],
+  );
 }
 
 /** True while the instrument's market is open: gates every live poll. Funds never are. */

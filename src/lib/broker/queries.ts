@@ -1,8 +1,11 @@
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 
 import { avanza, meQuery } from "@/lib/avanza/client";
+import { refreshEvery } from "@/lib/refresh-intervals";
 
 import { avanzaProvider } from "./avanza";
+import { mergeDevelopments, type Period } from "./development";
+import type { Account } from "./model/account";
 import { Broker, loginId } from "./model/login";
 import type { BrokerProvider } from "./provider";
 
@@ -29,12 +32,34 @@ const fromAll = async <T>(client: QueryClient, load: (p: BrokerProvider) => Prom
 export const brokerAccountsQuery = queryOptions({
   queryKey: ["broker", "accounts"],
   queryFn: ({ client, signal }) => fromAll(client, (p) => p.accounts(signal)),
-  staleTime: 5 * 60_000,
+  // Polls like the top bar's positions, so every view of the money moves together.
+  refetchInterval: refreshEvery("positions"),
 });
 
 /** Positions on every account of every login. */
 export const brokerPositionsQuery = queryOptions({
   queryKey: ["broker", "positions"],
   queryFn: ({ client, signal }) => fromAll(client, (p) => p.positions(signal)),
-  staleTime: 5 * 60_000,
+  refetchInterval: refreshEvery("positions"),
 });
+
+/**
+ * Value and return over `period` for `accounts` (undefined: every account), merged over the
+ * logins that can tell. Null when none can.
+ */
+export const brokerDevelopmentQuery = (period: Period, accounts?: readonly Account[]) =>
+  queryOptions({
+    queryKey: ["broker", "development", period, accounts?.map((a) => a.id) ?? "all"],
+    queryFn: async ({ client, signal }) => {
+      const parts = await Promise.all(
+        providers(client).flatMap((p) => {
+          const mine = accounts?.filter((a) => a.loginId === p.login.id);
+          return p.development && (!mine || mine.length)
+            ? [p.development(period, mine, signal)]
+            : [];
+        }),
+      );
+      return parts.length ? mergeDevelopments(parts) : null;
+    },
+    staleTime: 5 * 60_000,
+  });

@@ -13,7 +13,7 @@ export const layout: Messages["layout"] = {
     },
     portfolio: {
       label: "Portfölj",
-      description: "Dina innehav, konton, utveckling, utdelningar och transaktioner.",
+      description: "Vad du äger på alla konton, hur det har gått och var dina pengar finns.",
     },
     markets: {
       label: "Marknader",
@@ -57,7 +57,7 @@ export const layout: Messages["layout"] = {
     suggestFeature: "Föreslå en funktion",
     signOut: "Logga ut",
   },
-  accounts: { all: "Alla konton", one: "Ett konto" },
+  accounts: { all: "Alla konton", one: "Ett konto", list: "Konton", groups: "Grupper" },
   dailyPerformance: {
     changeToday: "Din portföljs utveckling idag",
     changeOn: (session) => `Din portföljs utveckling senaste handelsdagen (${session})`,

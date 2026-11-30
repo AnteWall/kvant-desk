@@ -261,7 +261,8 @@ shadow on anything in the content layer.
 ## Privacy mode
 
 The eye button in the top bar blurs everything marked with the `sensitive` class: amounts and
-quantities you own (values, cash, P/L, holdings, transactions, order quantities). Market data
+quantities you own (values, cash, P/L, holdings, transactions, order quantities). The blur
+scales with the text (`max(6px, 0.5em)`), so big headline numbers hide as well as table cells. Market data
 (prices, percentages) stays readable. Add `sensitive` to any new element showing your money;
 in a `DataTable`, put it in the column's `meta.className`.
 

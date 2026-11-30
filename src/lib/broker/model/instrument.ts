@@ -27,6 +27,8 @@ export type InstrumentRef = { isin?: ISIN; brokerIds: BrokerIds };
 export type Listing = {
   /** Missing when the broker doesn't say, or the instrument isn't listed (funds at NAV). */
   mic?: MIC;
+  /** The market's country (ISO 3166 alpha-2), when the broker gives that rather than a MIC. */
+  country?: string;
   currency: Currency;
   brokerIds: BrokerIds;
 };

@@ -16,7 +16,7 @@ import { m } from "@/lib/i18n";
  */
 type Row = Slice & { rest: boolean; scale: number; color?: string };
 
-const palette = [1, 2, 3, 4, 5].map((n) => `var(--chart-${n})`);
+export const palette = [1, 2, 3, 4, 5].map((n) => `var(--chart-${n})`);
 const other = "color-mix(in oklab, var(--muted-foreground) 40%, transparent)";
 
 // Below this width the SEK column gives way to the name; the amount stays in the row tooltip.
@@ -84,8 +84,11 @@ export function AllocationTable({
   rest,
   restNote,
   limit,
+  onSlice,
 }: {
   slices: Slice[];
+  /** Makes slices clickable (the rest and "N more" rows aren't). */
+  onSlice?: (slice: Slice) => void;
   rest?: string;
   restNote?: string;
   limit?: number;
@@ -132,7 +135,12 @@ export function AllocationTable({
       <div className="px-3 pt-2">
         <AllocationDonut slices={split} />
       </div>
-      <DataTable columns={columns} data={shown} getRowId={(r) => r.key} />
+      <DataTable
+        columns={columns}
+        data={shown}
+        getRowId={(r) => r.key}
+        onRowClick={onSlice && ((r) => !r.rest && onSlice(r))}
+      />
       {rest && (
         <p className="text-muted-foreground p-3 text-xs">
           {m.portfolio.allocation.sorted(formatShare(1 - (gap?.share ?? 0)))}

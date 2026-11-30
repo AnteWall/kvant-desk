@@ -1,11 +1,23 @@
+import { accountNumber } from "./broker/model/account";
 import { getSetting, saveSetting } from "./settings";
 
-// The account the portfolio views are scoped to; `null` = all accounts. Account-scoped queries
-// read it in their queryFn (not their key), so changing it must reset them: see `setAccount`.
+// The account the views are scoped to; `null` = all accounts. Account-scoped queries read it in
+// their queryFn (not their key), so changing it must reset them: see `useSetScope`.
+// Stored as an `AccountId`; settings from before the broker model hold Avanza's bare account
+// number, which `getAccount` reads the same way.
 const KEY = "account";
 const listeners = new Set<() => void>();
 
-export const getAccount = () => getSetting<string | null>(KEY, null);
+/** The picked account's id (or a pre-broker-model bare number), `null` = all accounts. */
+export const getAccountId = () => getSetting<string | null>(KEY, null);
+
+/** The picked account's number at its broker, for Avanza's account-scoped calls. */
+// ponytail: assumes the picked account is Avanza's; skip non-Avanza accounts here once a
+// second broker can be picked.
+export const getAccount = () => {
+  const id = getAccountId();
+  return id ? accountNumber(id) : null;
+};
 
 /** As `accountIds`-style filters want it: omitted means all accounts. */
 export const accountIds = () => {

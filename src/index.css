@@ -245,7 +245,8 @@
 
 /* Privacy mode (src/lib/privacy.ts): blur what you own, not market data. */
 .privacy .sensitive {
-  filter: blur(6px);
+  /* Scales with the text: 6px hides body text but not a 48px total. */
+  filter: blur(max(6px, 0.5em));
   user-select: none;
 }
 .sensitive {

@@ -116,9 +116,9 @@ export function fractions(exposures: readonly Exposure[]): Exposure[] {
  * each holding's exposures as fractions; whatever they don't cover (no data, or a fund that only
  * discloses its top holdings) lands in `rest`.
  */
-export function lookThrough(
-  holdings: readonly Holding[],
-  partsOf: (h: Holding) => readonly Exposure[] | undefined,
+export function lookThrough<H extends { value: number }>(
+  holdings: readonly H[],
+  partsOf: (h: H) => readonly Exposure[] | undefined,
   rest = unclassified,
 ): Slice[] {
   const entries: Entry[] = [];
@@ -162,13 +162,3 @@ export function slices(
 export function dividendYields(ratios: StockPositionKeyRatiosResponse) {
   return new Map(ratios.map((r) => [r.positionId, r.relativeYearlyDividend.value / 100]));
 }
-
-/** A holding's dividend yield: all its positions are the same instrument, so any one will do. */
-export function holdingYield(h: Holding, yields: ReadonlyMap<string, number>) {
-  for (const id of h.positionIds) if (yields.has(id)) return yields.get(id);
-}
-
-/** "EXCHANGE_TRADED_FUND" → "ETFs"; unknown codes become "Subscription option" style. */
-export const typeLabel = (type: string) =>
-  m.portfolio.instrumentTypes[type] ??
-  type.charAt(0) + type.slice(1).toLowerCase().replaceAll("_", " ");
