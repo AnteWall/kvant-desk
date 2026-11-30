@@ -30,8 +30,8 @@ import { SignedAmount } from "@/components/common/signed-amount";
 import { Skeleton } from "@/components/common/skeleton";
 import { TableSkeleton } from "@/components/common/table-skeleton";
 import { useTab } from "@/components/common/use-tab";
+import { TabbedPanel } from "@/components/layout/tabbed-panel";
 import { useAccount } from "@/components/layout/use-account";
-import { TabbedPanel } from "@/components/workspace/tabbed-panel";
 import { totalValuesQuery } from "@/lib/avanza/queries";
 import { m } from "@/lib/i18n";
 

@@ -28,16 +28,10 @@ export const settings = {
       comfortable: "Comfortable",
       compact: "Compact",
     },
-    workspace: {
-      label: "Workspace",
-      hint: "Simple shows your watchlist and everything about the instrument. Trading adds the order book and a pre-trade estimate.",
-      simple: "Simple",
-      trading: "Trading",
-    },
     window: "Window",
     openOn: {
       label: "Open on",
-      hint: "The page you see after signing in. Home sums up your portfolio; Workspace is charts and the order book.",
+      hint: "The page you see after signing in. Home sums up your day; Portfolio is everything you hold.",
     },
     inAppFrame: {
       label: "In-app window controls",
@@ -119,7 +113,8 @@ export const settings = {
       assistant: { label: "Assistant", hint: "Open or close the assistant panel." },
     },
     fixedRows: {
-      chartRange: { label: "Chart range", hint: "In the workspace's overview." },
+      chartRange: { label: "Chart range", hint: "On an instrument's page." },
+      trade: { label: "Order book", hint: "Open or close it beside an instrument's page." },
       tables: { label: "Tables", hint: "Move through rows and open one." },
       addInstrument: { label: "Add instrument", hint: "On the Rebalance page." },
     },

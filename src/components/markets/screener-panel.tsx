@@ -3,9 +3,9 @@ import { useDeferredValue, useState } from "react";
 
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { TableSkeleton } from "@/components/common/table-skeleton";
+import { Panel } from "@/components/layout/panel";
 import { ScreenerTable } from "@/components/markets/screener-table";
 import { Input } from "@/components/ui/input";
-import { Panel } from "@/components/workspace/panel";
 import { m } from "@/lib/i18n";
 import { useDebounced } from "@/lib/use-debounced";
 

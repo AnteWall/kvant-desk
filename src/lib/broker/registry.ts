@@ -1,4 +1,5 @@
 import type { InstrumentId, InstrumentRef } from "./model/instrument";
+import type { Broker } from "./model/login";
 
 // Broker id → ISIN-based id, learned whenever a broker sends both. A later ref carrying only
 // that broker id (a transaction without an ISIN, say) then resolves to the same instrument.
@@ -23,4 +24,10 @@ export function instrumentId(ref: InstrumentRef): InstrumentId {
   }
   if (!keys[0]) throw new Error("An instrument needs an ISIN or a broker id");
   return keys[0] as InstrumentId;
+}
+
+/** `broker`'s own id in a broker-local id (`avanza:5247`). */
+export function brokerIdOf(id: InstrumentId, broker: Broker): string | undefined {
+  const prefix = `${broker}:`;
+  return id.startsWith(prefix) ? id.slice(prefix.length) : undefined;
 }

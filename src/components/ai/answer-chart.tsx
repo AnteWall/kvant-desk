@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { PortfolioChart } from "@/components/ai/portfolio-chart";
 import { Change } from "@/components/common/change";
 import { type ChartPoint, PriceChart } from "@/components/common/price-chart";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import type { AnswerBlock } from "@/lib/ai/blocks";
 import { InstrumentType } from "@/lib/avanza/codes";
 import { fundChartQuery, instrumentQuery, priceChartQuery } from "@/lib/avanza/queries";
@@ -59,7 +59,7 @@ function History({
   points: ChartPoint[];
   fund: boolean;
 }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { data: instrument } = useSuspenseQuery(instrumentQuery(block.orderbookId, block.type));
   const first = points[0]?.value;
   const last = points.at(-1)?.value;

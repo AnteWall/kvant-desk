@@ -1,5 +1,6 @@
 import type { Development, Period } from "./development";
 import type { Account, Position } from "./model/account";
+import type { InstrumentId, InstrumentInfo, InstrumentKind } from "./model/instrument";
 import type { Login } from "./model/login";
 
 /**
@@ -12,6 +13,15 @@ export interface BrokerProvider {
   accounts(signal?: AbortSignal): Promise<Account[]>;
   /** Positions on every account of the login. */
   positions(signal?: AbortSignal): Promise<Position[]>;
+  /**
+   * The instrument as this broker lists it, or null when it doesn't know it. `kind` is a hint
+   * that saves probing.
+   */
+  instrument?(
+    id: InstrumentId,
+    kind?: InstrumentKind,
+    signal?: AbortSignal,
+  ): Promise<InstrumentInfo | null>;
   /** Value and return over `period`, for some of the login's accounts or (undefined) all. */
   development?(
     period: Period,

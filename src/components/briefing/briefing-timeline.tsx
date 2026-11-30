@@ -2,7 +2,7 @@ import { cn } from "cn";
 import { ArrowDownLeft, ArrowUpRight, Bell, Coins } from "lucide-react";
 
 import { SignedAmount } from "@/components/common/signed-amount";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { dayParts, type Activity } from "@/lib/briefing";
 import { formatPrice } from "@/lib/format";
 import { m } from "@/lib/i18n";
@@ -16,7 +16,7 @@ const kinds = {
 
 /** What happened while you were away, by day, newest first, on a vertical line. */
 export function BriefingTimeline({ activity }: { activity: readonly Activity[] }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const days = [...new Set(activity.map((a) => a.date))];
 
   return (

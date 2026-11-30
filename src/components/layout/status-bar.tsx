@@ -7,11 +7,11 @@ import { useEffect, useState } from "react";
 
 import githubLogoDark from "@/assets/github-dark.svg";
 import githubLogo from "@/assets/github.svg";
+import { useInstrumentInView } from "@/components/instrument/use-instrument";
 import { ExchangeStrip } from "@/components/layout/exchange-strip";
 import { useLastFetches } from "@/components/layout/use-connection";
-import { useFocusedInstrument } from "@/components/workspace/use-focused-instrument";
 import { InstrumentType } from "@/lib/avanza/codes";
-import { instrumentQuery, marketplaceQuery, quoteQuery } from "@/lib/avanza/queries";
+import { marketplaceQuery, quoteQuery } from "@/lib/avanza/queries";
 import { REPO_URL } from "@/lib/changelog";
 import { connection } from "@/lib/connection";
 import { formatDuration, formatTime } from "@/lib/format";
@@ -19,17 +19,13 @@ import { m } from "@/lib/i18n";
 
 export function StatusBar() {
   // Status chrome, not a data panel: if these fail the indicators just stay hidden.
-  const focus = useFocusedInstrument();
+  const inView = useInstrumentInView();
+  const focus = inView?.focus;
   const listed = !!focus && focus.type !== InstrumentType.Fund;
   const ob = focus?.id ?? "";
   // Each instrument's own exchange: Stockholm, Nasdaq US, Oslo… all keep their own hours.
   const { data: market, dataUpdatedAt } = useQuery({
     ...marketplaceQuery(ob),
-    enabled: listed,
-    retry: false,
-  });
-  const { data: instrument } = useQuery({
-    ...instrumentQuery(ob, focus?.type),
     enabled: listed,
     retry: false,
   });
@@ -61,7 +57,7 @@ export function StatusBar() {
           {/* Avanza's status is exact (holidays too). Its opening time has no day, and its
               countdown while closed is not to the open, so only the closing side is shown. */}
           <span className="text-foreground">
-            {instrument?.marketPlaceName ?? m.layout.statusBar.market}
+            {inView?.info.listing.marketName ?? m.layout.statusBar.market}
           </span>
           {market.marketOpen ? (
             <span className="num">

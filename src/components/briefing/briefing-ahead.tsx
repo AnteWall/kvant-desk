@@ -1,5 +1,5 @@
 import { InstrumentLogo } from "@/components/common/instrument-logo";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { dayParts } from "@/lib/briefing";
 import { m } from "@/lib/i18n";
 import type { CalendarEvent } from "@/lib/news";
@@ -12,7 +12,7 @@ export function BriefingAhead({
   events: readonly CalendarEvent[];
   isins: Record<string, string>;
 }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {events.map((e) => {

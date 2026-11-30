@@ -1,5 +1,5 @@
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { InstrumentType } from "@/lib/avanza/codes";
 import { formatInteger } from "@/lib/format";
 import { m } from "@/lib/i18n";
@@ -25,7 +25,7 @@ const columns = col.columns([
 
 /** Underlying companies reached through several holdings, largest exposure first. */
 export function SharedTable({ rows }: { rows: Shared[] }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   return (
     <DataTable
       columns={columns}

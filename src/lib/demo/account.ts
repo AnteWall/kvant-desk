@@ -48,9 +48,7 @@ import { FX } from "./universe";
 // The demo customer's accounts, positions, performance, transactions and orders.
 
 // Settings the account side starts with; a shot's ?demo= preset still wins (install.ts).
-// Workspace as start page, so a shot of /portfolio isn't sent to Home on session start
-// (VisitTracker); Home still shows "since your last visit" from the visit below.
-demoSettings.set("startPage", "workspace");
+// Home shows "since your last visit" from the visit below.
 demoSettings.set("briefing:since", lastVisit());
 demoSettings.set("rebalance:targets", rebalanceTargets());
 // One instrument the plan buys that isn't held yet.

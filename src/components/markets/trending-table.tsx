@@ -5,7 +5,7 @@ import { Change } from "@/components/common/change";
 import { CountryFlag } from "@/components/common/country-flag";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { forumStatsQuery, trendingStocksQuery, universeQuery } from "@/lib/avanza/queries";
 import { formatInteger, formatPrice } from "@/lib/format";
@@ -75,7 +75,7 @@ const columns = col.columns([
 export function TrendingTable() {
   const { data } = useSuspenseQuery(trendingStocksQuery);
   const { data: universe } = useSuspenseQuery(universeQuery);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
 
   const yours = new Set(universe.map((s) => s.orderbookId));
   const stocks = data.stocks.filter((s) => !yours.has(s.orderbookId)).slice(0, shown);

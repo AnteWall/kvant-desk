@@ -4,7 +4,7 @@ import { AlertsTable } from "@/components/alerts/alerts-table";
 import { RulesTable } from "@/components/alerts/rules-table";
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { TableSkeleton } from "@/components/common/table-skeleton";
-import { TabbedPanel } from "@/components/workspace/tabbed-panel";
+import { TabbedPanel } from "@/components/layout/tabbed-panel";
 import { m } from "@/lib/i18n";
 
 const skeleton = <TableSkeleton rows={6} columns={5} />;

@@ -249,7 +249,7 @@ export const portfolio: Messages["portfolio"] = {
     other: "Övrigt",
   },
   table: {
-    open: (name) => `Öppna ${name} i arbetsytan`,
+    open: (name) => `Öppna ${name}`,
     exposure: (share, what) => `${share} i ${what}`,
     count: (n) => (n === 1 ? "1 innehav" : `${n} innehav`),
   },

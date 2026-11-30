@@ -6,6 +6,7 @@ import { basket } from "@/lib/i18n/en/basket";
 import { briefing } from "@/lib/i18n/en/briefing";
 import { common } from "@/lib/i18n/en/common";
 import { errors } from "@/lib/i18n/en/errors";
+import { instrument } from "@/lib/i18n/en/instrument";
 import { layout } from "@/lib/i18n/en/layout";
 import { markets } from "@/lib/i18n/en/markets";
 import { news } from "@/lib/i18n/en/news";
@@ -14,12 +15,11 @@ import { portfolio } from "@/lib/i18n/en/portfolio";
 import { rebalance } from "@/lib/i18n/en/rebalance";
 import { settings } from "@/lib/i18n/en/settings";
 import { signals } from "@/lib/i18n/en/signals";
-import { workspace } from "@/lib/i18n/en/workspace";
 
 export const en = {
   common,
   layout,
-  workspace,
+  instrument,
   ai,
   settings,
   auth,

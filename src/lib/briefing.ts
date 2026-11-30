@@ -15,9 +15,11 @@ export const LATEST_KEY = "briefing:lastVisit";
 export const SINCE_KEY = "briefing:since";
 
 /** Where the app opens after signing in (Settings › General). */
-export type StartPage = "home" | "workspace";
+export type StartPage = "home" | "portfolio";
 const START_KEY = "startPage";
-export const getStartPage = () => getSetting<StartPage>(START_KEY, "home");
+// Anything else saved (the old "workspace") opens Home.
+export const getStartPage = (): StartPage =>
+  getSetting<string>(START_KEY, "home") === "portfolio" ? "portfolio" : "home";
 export const setStartPage = (page: StartPage) => saveSetting(START_KEY, page);
 
 const HOUR = 3_600_000;

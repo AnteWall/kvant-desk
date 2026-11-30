@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { Change } from "@/components/common/change";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { articleParagraphs } from "@/lib/article-text";
 import { newsArticleQuery } from "@/lib/avanza/queries";
 import { formatDateTime } from "@/lib/format";
@@ -9,7 +9,7 @@ import { formatDateTime } from "@/lib/format";
 /** One Avanza article as plain text; its instruments focus in the workspace. Suspends. */
 export function ArticleView({ url }: { url: string }) {
   const { data } = useSuspenseQuery(newsArticleQuery(url));
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
 
   return (
     <article className="flex max-w-3xl flex-col gap-3 p-3">

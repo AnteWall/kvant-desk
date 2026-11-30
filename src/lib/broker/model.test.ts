@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
 import { accountId, accountNumber } from "./model/account";
-import { parseISIN, type ISIN } from "./model/instrument";
+import { parseISIN, periodReturns, type InstrumentId, type ISIN } from "./model/instrument";
 import { loginId } from "./model/login";
 import { money, sum } from "./model/money";
-import { instrumentId } from "./registry";
+import { brokerIdOf, instrumentId } from "./registry";
 
 describe("parseISIN", () => {
   test("accepts a well-formed ISIN with a valid check digit, any case or padding", () => {
@@ -49,5 +49,21 @@ describe("instrumentId", () => {
 
   test("needs at least one id", () => {
     expect(() => instrumentId({ brokerIds: {} })).toThrow("ISIN or a broker id");
+  });
+});
+
+describe("brokerIdOf", () => {
+  test("reads a broker-local id, and nothing from an ISIN-based one", () => {
+    expect(brokerIdOf("avanza:5247" as InstrumentId, "avanza")).toBe("5247");
+    expect(brokerIdOf("isin:SE0000108656" as InstrumentId, "avanza")).toBeUndefined();
+  });
+});
+
+describe("periodReturns", () => {
+  test("returns from each known close, in order, skipping missing and zero closes", () => {
+    expect(periodReturns(110, { "1y": 100, "1m": 0, "1w": 88 })).toEqual([
+      { period: "1w", ratio: 0.25 },
+      { period: "1y", ratio: 0.10000000000000009 },
+    ]);
   });
 });

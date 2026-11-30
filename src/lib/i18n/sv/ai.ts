@@ -196,7 +196,7 @@ export const ai: Messages["ai"] = {
     },
   },
   link: {
-    workspace: "Öppna i arbetsytan",
+    workspace: "Öppna dess sida",
     browser: "Öppna i webbläsaren",
     news: "Läs i Nyheter",
   },

@@ -13,7 +13,12 @@ export function BriefingDone({ today }: { today: boolean }) {
       <span className="text-muted-foreground max-w-80 text-xs leading-relaxed">
         {today ? m.briefing.done.today : m.briefing.done.since}
       </span>
-      <Button variant="outline" nativeButton={false} render={<Link to="/" />} className="mt-2">
+      <Button
+        variant="outline"
+        nativeButton={false}
+        render={<Link to="/watchlist" />}
+        className="mt-2"
+      >
         {m.briefing.done.openWorkspace}
       </Button>
     </footer>

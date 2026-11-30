@@ -6,6 +6,7 @@ import { shortcutActions } from "@/lib/shortcuts";
 
 const fixed = [
   ["1 … 6", m.settings.shortcuts.fixedRows.chartRange],
+  ["T", m.settings.shortcuts.fixedRows.trade],
   ["↑ ↓  j k  Enter", m.settings.shortcuts.fixedRows.tables],
   ["A", m.settings.shortcuts.fixedRows.addInstrument],
 ] as const;

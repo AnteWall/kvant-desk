@@ -166,7 +166,7 @@ export const alerts: Messages["alerts"] = {
     edit: "Redigera regel",
     delete: "Ta bort regel",
     newRule: "Ny regel",
-    tip: "Tips: högerklicka på en aktie eller ett innehav, eller använd klockan vid ett nyckeltal i arbetsytan, för att skapa en regel för den.",
+    tip: "Tips: högerklicka på en aktie eller ett innehav, eller använd klockan vid ett nyckeltal på ett värdepappers sida, för att skapa en regel för den.",
     empty: "Inga regler än. Utgå från ett förslag ovan eller skapa en med Ny regel.",
   },
 };

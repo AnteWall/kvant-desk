@@ -3,12 +3,12 @@ import {
   Briefcase,
   House,
   ChartLine,
-  LayoutGrid,
   ListOrdered,
   Newspaper,
   Radar,
   Scale,
   Sigma,
+  Star,
 } from "lucide-react";
 
 import { m } from "@/lib/i18n";
@@ -29,10 +29,10 @@ export const pages: {
     description: m.layout.pages.home.description,
   },
   {
-    icon: LayoutGrid,
-    label: m.layout.pages.workspace.label,
-    to: "/",
-    description: m.layout.pages.workspace.description,
+    icon: Star,
+    label: m.layout.pages.watchlist.label,
+    to: "/watchlist",
+    description: m.layout.pages.watchlist.description,
   },
   {
     icon: Briefcase,

@@ -20,7 +20,7 @@ export type Exchange = {
   at: [number, number];
 };
 
-const names = m.workspace.exchanges.names;
+const names = m.instrument.exchanges.names;
 const hm = (h: number, m = 0) => h * 60 + m;
 
 export const exchanges: Exchange[] = [
@@ -225,5 +225,5 @@ export function sessionLabel(now: Date) {
   if (weekday(day) && minutes >= sto.open) return m.common.today;
   let back = 1;
   while (!weekday((day - back + 7) % 7)) back++;
-  return back === 1 ? m.common.yesterday : m.workspace.exchanges.days[(day - back + 7) % 7]!;
+  return back === 1 ? m.common.yesterday : m.instrument.exchanges.days[(day - back + 7) % 7]!;
 }

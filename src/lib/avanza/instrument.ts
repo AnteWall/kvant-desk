@@ -12,6 +12,8 @@ import { InstrumentType } from "./codes";
 export type Instrument = {
   kind: "listed" | "fund";
   orderbookId: string;
+  /** Avanza's type code it loaded as (STOCK, FUND, EXCHANGE_TRADED_FUND, …). */
+  type: string;
   name: string;
   shortName: string;
   isin: string;
@@ -42,6 +44,7 @@ async function load(orderbookId: string, type: string, signal?: AbortSignal): Pr
     return {
       kind: "fund",
       orderbookId,
+      type,
       name: fund.name,
       shortName: fund.name,
       isin: fund.isin,
@@ -61,6 +64,7 @@ async function load(orderbookId: string, type: string, signal?: AbortSignal): Pr
   return {
     kind: "listed",
     orderbookId,
+    type,
     name: info.name,
     shortName: info.listing.shortName,
     isin: info.isin,

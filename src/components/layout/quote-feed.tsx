@@ -25,7 +25,10 @@ export function QuoteFeed() {
       for (const q of cache.getAll()) {
         const [scope, id, kind, period] = q.queryKey;
         const watched = kind === "quote" || (kind === "chart" && period === "today");
-        if (scope === "instrument" && typeof id === "string" && watched && q.getObserversCount())
+        // Only queries with an enabled observer: a disabled one (a fund's header, the status
+        // bar with no instrument open) may carry an id Avanza won't stream, and one bad id
+        // fails the whole stream with a 400.
+        if (scope === "instrument" && id && typeof id === "string" && watched && q.isActive())
           set.add(id);
       }
       return [...set].sort().join(",");

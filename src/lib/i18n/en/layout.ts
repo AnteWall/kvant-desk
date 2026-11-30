@@ -5,9 +5,9 @@ export const layout = {
       description:
         "How your portfolio is doing: today, or what changed while you were away, and what's next.",
     },
-    workspace: {
-      label: "Workspace",
-      description: "Watchlists, charts, order book and a full dossier on the instrument in focus.",
+    watchlist: {
+      label: "Watchlist",
+      description: "The instruments you follow, with live prices.",
     },
     portfolio: {
       label: "Portfolio",

@@ -17,7 +17,7 @@ export const news = {
     comingUpSubtitle: "Reports and ex-dates",
     theCalendar: "the calendar",
   },
-  openInWorkspace: "Open in the workspace",
+  openInWorkspace: "Open its page",
   calendar: {
     empty: "No upcoming reports or dividends.",
     showLater: (n: number) => `Show later (${n})`,

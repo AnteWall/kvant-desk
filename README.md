@@ -14,7 +14,7 @@
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 
-<img src="docs/screenshots/workspace.png" alt="KvantDesk workspace" width="900" />
+<img src="docs/screenshots/instrument.png" alt="KvantDesk instrument page" width="900" />
 
 </div>
 
@@ -30,8 +30,9 @@ It is built for people who keep Avanza open all day and want more data on screen
 
 ## Features
 
-- **One workspace per stock.** Chart, order book, trade tape, brokers, company dossier, news and
-  your notes side by side, in panels you can resize.
+- **One page per instrument.** Price, chart and what you own of it across accounts, then the
+  company, its numbers, news and your notes. The order book, trade tape and brokers open beside
+  it with one key.
 - **Pre-trade estimate.** Walks the visible order book to show the average price, slippage and how
   much of a market order would fill.
 - **Custom alert rules.** Day moves, position weight, drift from target, short interest,

@@ -6,8 +6,8 @@ import { CountryFlag } from "@/components/common/country-flag";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { Skeleton } from "@/components/common/skeleton";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { Heatmap, type HeatTile } from "@/components/markets/heatmap";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { InstrumentType } from "@/lib/avanza/codes";
 import { indexConstituentsQuery, instrumentQuery, marketCapsQuery } from "@/lib/avanza/queries";
@@ -46,7 +46,7 @@ export function IndexConstituents({
   view: "list" | "map";
 }) {
   const { data } = useSuspenseQuery(indexConstituentsQuery(orderbookId));
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const rows = [...data].sort((a, b) => (b.changePercent ?? 0) - (a.changePercent ?? 0));
   // Shares the Overview panel's cache (an hour); a failed read just leaves that tile plain.
   const details = useQueries({

@@ -8,14 +8,7 @@ import { ThemePreview } from "@/components/settings/theme-preview";
 import { UpdateRow } from "@/components/settings/update-row";
 import { Switch } from "@/components/ui/switch";
 import { getStartPage, setStartPage, type StartPage } from "@/lib/briefing";
-import {
-  getDensity,
-  getWorkspaceLayout,
-  setDensity,
-  setWorkspaceLayout,
-  type Density,
-  type WorkspaceLayout,
-} from "@/lib/density";
+import { getDensity, setDensity, type Density } from "@/lib/density";
 import { lang, languages, m, setLanguage, type Language } from "@/lib/i18n";
 import { getStartPrivate, setStartPrivate } from "@/lib/privacy";
 import { getTheme, setTheme, type Theme } from "@/lib/theme";
@@ -39,19 +32,13 @@ const densities: { value: Density; label: string }[] = [
 
 const startPages: { value: StartPage; label: string }[] = [
   { value: "home", label: m.layout.pages.home.label },
-  { value: "workspace", label: m.layout.pages.workspace.label },
-];
-
-const layouts: { value: WorkspaceLayout; label: string }[] = [
-  { value: "simple", label: m.settings.general.workspace.simple },
-  { value: "trading", label: m.settings.general.workspace.trading },
+  { value: "portfolio", label: m.layout.pages.portfolio.label },
 ];
 
 export function GeneralSettings() {
   const [theme, setThemeState] = useState(getTheme);
   const [density, setDensityState] = useState(getDensity);
   const [startPage, setStartPageState] = useState(getStartPage);
-  const [layout, setLayoutState] = useState(getWorkspaceLayout);
   const inAppFrame = useInAppFrame();
   const [startPrivate, setStartPrivateState] = useState(getStartPrivate);
 
@@ -114,20 +101,6 @@ export function GeneralSettings() {
             onChange={(d) => {
               setDensityState(d);
               void setDensity(d);
-            }}
-          />
-        </SettingsRow>
-        <SettingsRow
-          label={m.settings.general.workspace.label}
-          hint={m.settings.general.workspace.hint}
-        >
-          <Segmented
-            label={m.settings.general.workspace.label}
-            options={layouts}
-            value={layout}
-            onChange={(l) => {
-              setLayoutState(l);
-              void setWorkspaceLayout(l);
             }}
           />
         </SettingsRow>

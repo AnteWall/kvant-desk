@@ -7,6 +7,7 @@ import { basket } from "@/lib/i18n/sv/basket";
 import { briefing } from "@/lib/i18n/sv/briefing";
 import { common } from "@/lib/i18n/sv/common";
 import { errors } from "@/lib/i18n/sv/errors";
+import { instrument } from "@/lib/i18n/sv/instrument";
 import { layout } from "@/lib/i18n/sv/layout";
 import { markets } from "@/lib/i18n/sv/markets";
 import { news } from "@/lib/i18n/sv/news";
@@ -15,7 +16,6 @@ import { portfolio } from "@/lib/i18n/sv/portfolio";
 import { rebalance } from "@/lib/i18n/sv/rebalance";
 import { settings } from "@/lib/i18n/sv/settings";
 import { signals } from "@/lib/i18n/sv/signals";
-import { workspace } from "@/lib/i18n/sv/workspace";
 
 // Vocabulary follows Avanza's own app, so the words match what users already know:
 // holding → innehav, buy/sell → köp/sälj, courtage → courtage, dividend → utdelning,
@@ -29,7 +29,7 @@ import { workspace } from "@/lib/i18n/sv/workspace";
 const sv: Messages = {
   common,
   layout,
-  workspace,
+  instrument,
   ai,
   settings,
   auth,

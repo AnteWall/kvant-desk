@@ -1,12 +1,12 @@
 import { Change } from "@/components/common/change";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import type { Mover } from "@/lib/briefing";
 import { m } from "@/lib/i18n";
 
 /** Gainers and fallers side by side; each bar is the move against the biggest one. */
 export function BriefingMovers({ movers }: { movers: readonly Mover[] }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const max = Math.max(...movers.map((x) => Math.abs(x.ratio)));
   const columns = [
     { label: m.briefing.movers.gained, rows: movers.filter((x) => x.ratio > 0) },

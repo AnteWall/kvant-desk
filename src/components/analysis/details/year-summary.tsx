@@ -1,8 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { SignedAmount } from "@/components/common/signed-amount";
-import { StatList } from "@/components/workspace/chart/stat-list";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { StatList } from "@/components/instrument/chart/stat-list";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { yearSummaryQuery } from "@/lib/avanza/queries";
 import { formatInteger, formatPercent } from "@/lib/format";
 import { m } from "@/lib/i18n";
@@ -10,7 +10,7 @@ import { m } from "@/lib/i18n";
 /** One year in review: development against benchmarks, cash flows, best and worst. Suspends. */
 export function YearSummary({ year }: { year: number }) {
   const { data } = useSuspenseQuery(yearSummaryQuery(year));
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { development: dev, performanceDto: perf } = data;
   // Avanza sends percent units.
   const pct = (value: number) => formatPercent(value / 100);

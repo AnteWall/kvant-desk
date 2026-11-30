@@ -6,13 +6,13 @@ import { Bell, Search, SearchX } from "lucide-react";
 import { useState } from "react";
 
 import { LoadError } from "@/components/common/load-error";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { pages } from "@/components/layout/pages";
 import { SearchResult } from "@/components/layout/search-result";
 import { useShortcut, useShortcutBindings } from "@/components/layout/use-shortcuts";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { searchQuery } from "@/lib/avanza/queries";
 import { m } from "@/lib/i18n";
 import { openRuleDialog } from "@/lib/rule-dialog";
@@ -30,7 +30,7 @@ export function InstrumentSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const navigate = useNavigate();
   // Debounced: each hit also fetches its stock (for the logo), so don't search per keystroke.
   const debounced = useDebounced(query, 200);

@@ -1,7 +1,7 @@
 import { Link, Outlet } from "@tanstack/react-router";
 import { Bell, Keyboard, Monitor, PanelBottom, RefreshCw, Sparkles } from "lucide-react";
 
-import { Panel } from "@/components/workspace/panel";
+import { Panel } from "@/components/layout/panel";
 import { m } from "@/lib/i18n";
 
 const categories = [

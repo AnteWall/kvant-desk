@@ -25,11 +25,3 @@ export function initDensity() {
   if (settingKeys().length === 0) void setDensity("comfortable");
   else apply(getDensity());
 }
-
-/** The workspace's panels: simple (watchlist and dossier) or trading (plus order book and pre-trade). */
-export type WorkspaceLayout = "simple" | "trading";
-const LAYOUT_KEY = "workspaceLayout";
-/** Follows the text size until picked: comfortable starts simple, compact with the trading column. */
-export const getWorkspaceLayout = () =>
-  getSetting<WorkspaceLayout>(LAYOUT_KEY, getDensity() === "comfortable" ? "simple" : "trading");
-export const setWorkspaceLayout = (layout: WorkspaceLayout) => saveSetting(LAYOUT_KEY, layout);

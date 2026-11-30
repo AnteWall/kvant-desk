@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Change } from "@/components/common/change";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import type { AnswerBlock } from "@/lib/ai/blocks";
 import { instrumentQuery, quoteQuery } from "@/lib/avanza/queries";
 import { formatPrice } from "@/lib/format";
@@ -13,7 +13,7 @@ import { formatPrice } from "@/lib/format";
  * opens it in the workspace. Funds have no live quote, so they show without a price.
  */
 export function InstrumentCard({ block }: { block: Extract<AnswerBlock, { kind: "instrument" }> }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { data: instrument } = useSuspenseQuery(instrumentQuery(block.orderbookId, block.type));
   const listed = instrument.kind === "listed";
   const { data: quote } = useQuery({

@@ -1,7 +1,7 @@
 import { Change } from "@/components/common/change";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { formatInteger, formatShare } from "@/lib/format";
 import { m } from "@/lib/i18n";
@@ -50,7 +50,7 @@ const columns = col.columns([
 
 /** Dividend income per holding over the next 12 months, largest first. */
 export function IncomeTable({ rows }: { rows: IncomeRow[] }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   return (
     <DataTable
       columns={columns}

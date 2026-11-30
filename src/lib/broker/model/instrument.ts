@@ -30,6 +30,8 @@ export type Listing = {
   /** The market's country (ISO 3166 alpha-2), when the broker gives that rather than a MIC. */
   country?: string;
   currency: Currency;
+  /** The marketplace's name as the broker shows it: `Stockholmsbörsen`. */
+  marketName?: string;
   brokerIds: BrokerIds;
 };
 
@@ -47,6 +49,61 @@ export const InstrumentKind = {
 } as const;
 export type InstrumentKind = (typeof InstrumentKind)[keyof typeof InstrumentKind];
 
+/** Periods a return is shown over, ending today. */
+export const ReturnPeriod = {
+  OneWeek: "1w",
+  OneMonth: "1m",
+  ThreeMonths: "3m",
+  ThisYear: "ytd",
+  OneYear: "1y",
+  ThreeYears: "3y",
+  FiveYears: "5y",
+  TenYears: "10y",
+} as const;
+export type ReturnPeriod = (typeof ReturnPeriod)[keyof typeof ReturnPeriod];
+
+/** An instrument as one broker describes it, through the listing it serves. */
+export type InstrumentInfo = {
+  id: InstrumentId;
+  isin?: ISIN;
+  name: string;
+  /** Ticker-like name: `SAAB B`. The name again when the broker has none. */
+  shortName: string;
+  kind: InstrumentKind;
+  /** Where its quotes, chart and orders come from. */
+  listing: Listing;
+  /** Closing price at the start of each period, for returns up to the live price. */
+  closes: Partial<Record<ReturnPeriod, number>>;
+  /** The last price the details carry, for instruments without a live quote (a fund's NAV). */
+  price?: { value: number; changeRatio?: number; date: string };
+};
+
+/** A listing's price right now. Prices are in the listing's currency. */
+export type Quote = {
+  last?: number;
+  /** Since the previous close, as a ratio (0.03 = +3 %). */
+  changeRatio?: number;
+  high?: number;
+  low?: number;
+  /** Volume-weighted average price today. */
+  vwap?: number;
+  volume?: number;
+  /** Value traded today, in the listing's currency. */
+  turnover?: number;
+  realTime: boolean;
+};
+
+/** Return from each period's close up to `last`, in `periods` order, skipping unknown ones. */
+export const periodReturns = (
+  last: number,
+  closes: InstrumentInfo["closes"],
+  periods: readonly ReturnPeriod[] = Object.values(ReturnPeriod),
+) =>
+  periods.flatMap((period) => {
+    const then = closes[period];
+    return then && then > 0 ? [{ period, ratio: last / then - 1 }] : [];
+  });
+
 /** The ISIN in `raw`, or undefined when it's malformed or fails its check digit. */
 export function parseISIN(raw: string | null | undefined): ISIN | undefined {
   const s = raw?.trim().toUpperCase();
@@ -61,3 +118,7 @@ export function parseISIN(raw: string | null | undefined): ISIN | undefined {
   }
   return total % 10 === 0 ? (s as ISIN) : undefined;
 }
+
+/** `raw` when it names a kind (a URL's `?kind=`), else undefined. */
+export const parseKind = (raw: unknown) =>
+  (Object.values(InstrumentKind) as unknown[]).includes(raw) ? (raw as InstrumentKind) : undefined;

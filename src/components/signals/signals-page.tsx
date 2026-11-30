@@ -1,8 +1,7 @@
-import { SavedPanelGroup } from "@/components/layout/saved-panel-group";
+import { gutter, SavedPanelGroup } from "@/components/layout/saved-panel-group";
 import { SignalsPanel } from "@/components/signals/signals-panel";
 import { UpsidePanel } from "@/components/signals/upside-panel";
 import { ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
-import { gutter } from "@/components/workspace/workspace";
 
 /** What moved in the stocks you hold or watch (left) and how far analysts see them going (right). */
 export function SignalsPage() {

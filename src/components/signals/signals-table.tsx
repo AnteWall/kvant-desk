@@ -5,9 +5,9 @@ import { Empty } from "@/components/common/empty";
 import { InfoTip } from "@/components/common/info-tip";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
 import { TableSkeleton } from "@/components/common/table-skeleton";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { SignalTone } from "@/components/signals/signal-tone";
 import { useSignals, type StockSignal } from "@/components/signals/use-signals";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { InstrumentType } from "@/lib/avanza/codes";
 import { universeQuery } from "@/lib/avanza/queries";
@@ -62,7 +62,7 @@ const columns = col.columns([
 export function SignalsTable({ heldOnly }: { heldOnly: boolean }) {
   const { data: universe } = useSuspenseQuery(universeQuery);
   const { signals, pending } = useSignals(universe);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const rows = heldOnly ? signals.filter((s) => s.stock.held) : signals;
 
   if (rows.length === 0)

@@ -3,8 +3,8 @@ import { useState } from "react";
 
 import { Empty } from "@/components/common/empty";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useHoldings } from "@/components/portfolio/use-holdings";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { newsCalendarQuery } from "@/lib/avanza/queries";
 import { m } from "@/lib/i18n";
 import { calendarEvents, eventDay, eventGroup, stockholmToday, weeksAhead } from "@/lib/news";
@@ -16,7 +16,7 @@ import { calendarEvents, eventDay, eventGroup, stockholmToday, weeksAhead } from
 export function NewsCalendar() {
   const { data } = useSuspenseQuery(newsCalendarQuery);
   const { holdings } = useHoldings();
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const [all, setAll] = useState(false);
 
   const events = calendarEvents(data);

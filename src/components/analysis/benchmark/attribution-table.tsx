@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
 import { SignedAmount } from "@/components/common/signed-amount";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { insightsQuery } from "@/lib/avanza/queries";
 import { formatPercent } from "@/lib/format";
 import { m } from "@/lib/i18n";
@@ -58,7 +58,7 @@ const columns = col.columns([
 /** What each position earned over the period (price and dividends), biggest contributor first. */
 export function AttributionTable({ period }: { period: InsightsPeriod }) {
   const { data } = useSuspenseQuery(insightsQuery(period));
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const positions = data.developmentResponse.instruments.flatMap((g) => g.positions);
   const sum = positions.reduce((s, p) => s + p.outcome.total, 0);
   const rows: Row[] = positions

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { Segmented } from "@/components/common/segmented";
 import { TableSkeleton } from "@/components/common/table-skeleton";
+import { Panel } from "@/components/layout/panel";
 import { IndexConstituents } from "@/components/markets/index-constituents";
 import { WorldMap } from "@/components/markets/world-map";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,6 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Panel } from "@/components/workspace/panel";
 import { headerIndicesQuery, indexConstituentsQuery } from "@/lib/avanza/queries";
 import { m } from "@/lib/i18n";
 

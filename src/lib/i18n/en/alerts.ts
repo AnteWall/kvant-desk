@@ -170,7 +170,7 @@ export const alerts = {
     edit: "Edit rule",
     delete: "Delete rule",
     newRule: "New rule",
-    tip: "Tip: right-click any stock or holding, or use the bell on a stat in the workspace, to create a rule for it.",
+    tip: "Tip: right-click any stock or holding, or use the bell on a stat on an instrument's page, to create a rule for it.",
     empty: "No rules yet. Start from a suggestion above or create one with New rule.",
   },
 };

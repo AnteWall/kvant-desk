@@ -15,7 +15,7 @@ muted regular. To regenerate the app icons, render the SVG to a 1024px PNG and r
 **Direction:** calm and readable by default, dense on demand. Someone who checks their savings
 now and then opens on Home, reads plain words and comfortable type, and every page leads with
 its answer in a sentence. Underneath it is still a Bloomberg-style terminal (keyboard-first,
-every pixel showing data) for those who want it: compact density, the trading workspace and
+every pixel showing data) for those who want it: compact density, the trade drawer and
 icon-only nav are one setting away. Flat panels, one accent color, no chrome. Colors come from
 Avanza's own design system ("Mint"), so the app feels like Avanza.
 
@@ -102,7 +102,7 @@ Rules:
   automatically.
 - **Density** (Settings › General › Text size, `src/lib/density.ts`): `.comfortable` on `<html>`
   raises `text-sm` to 15px, `text-xs` to 13px and table rows to 40px. First launches start
-  comfortable; it also picks the defaults for nav labels, the workspace layout and holdings
+  comfortable; it also picks the defaults for nav labels and holdings
   columns until the user sets those. Never hardcode a row height: use `h-row`.
 
 | Role                     | Classes                                                          |
@@ -160,12 +160,13 @@ shadow on anything in the content layer.
 ┌──────────────────────────────────────────────────────────┐
 │ TopBar: logo · search (Ctrl K) ·· index tickers          │ h-12
 ├────┬─────────────────────────────────────────────────────┤
-│Nav │ Workspace: resizable columns                        │
-│Rail│ ┌ Watchlist ┐┌ Overview (dossier) ──┐┌ Depth/Trades ┐│
-│ w12│ │           ││ header · chart       ││              ││
-│    │ │           ││ returns · at a glance│├ Pre-trade ───┤│
-│    │ │           ││ sections, scrolls ↓  ││              ││
-│    │ └───────────┘└──────────────────────┘└──────────────┘│
+│Nav │ Instrument page (/instrument/$id)                   │
+│Rail│ ┌ scrolling page, max-w-6xl ─────────┐┌ Trade (T) ─┐│
+│ w12│ │ header · price · one sentence      ││ Depth/…    ││
+│    │ │ chart · returns                    ││            ││
+│    │ │ your position · at a glance        │├ Pre-trade ─┤│
+│    │ │ sections, two per row ↓            ││            ││
+│    │ └────────────────────────────────────┘└────────────┘│
 ├────┴─────────────────────────────────────────────────────┤
 │ StatusBar: market state · clock ·· connection · version  │ h-6
 └──────────────────────────────────────────────────────────┘
@@ -173,18 +174,21 @@ shadow on anything in the content layer.
 
 - `components/layout/`: `AppShell` (CSS grid wrapping the router `Outlet`), `TopBar`,
   `NavRail`, `StatusBar`. Rendered once by `routes/__root.tsx`.
-- `components/workspace/`: `Workspace` (the panel grid) and one file per panel.
-  Two layouts (Settings › General › Workspace): Simple is watchlist and Overview; Trading adds
-  the Depth/Trades and Pre-trade column drawn above.
-- The Overview panel (`workspace/dossier/`) is one scrolling page about the focused instrument,
-  most decisive first: chart, period returns, "At a glance" facts in plain words (valuation vs
-  its own history, analysts, next report, dividend, insider flow), then `Section`s paired two
-  per row by `SectionRow` when the panel is wide (container query). Each section loads and
-  fails on its own and renders nothing when Avanza has no data for it.
-- Every panel uses `<Panel title subtitle actions>` (`components/workspace/panel.tsx`): a
+- `components/instrument/`: one instrument's page, read like Portfolio: a calm column that
+  scrolls, chapters as `Section`s (a heading over a hairline) paired two per row by
+  `SectionRow` when wide (container query). It leads with the price and a sentence on the
+  past year and what you own, then the chart, your position merged over every account, the
+  "At a glance" facts, then the company or fund. Each section loads and fails on its own and
+  renders nothing when the broker has no data for it. The header, returns and your position
+  read the broker model (`lib/broker`); the sections below still read Avanza's own types.
+- The Trade drawer (order book, ladder, trades, brokers, pre-trade) opens beside the page on
+  demand and stays open until closed: the dense terminal view is one key away, never the
+  default.
+- `components/watchlist/`: the Watchlist page; a row opens the instrument's page.
+- Every panel uses `<Panel title subtitle actions>` (`components/layout/panel.tsx`): a
   tinted title bar (title, muted subtitle such as the instrument, right-aligned actions) and a
   scrolling body. When a panel has several views use `<TabbedPanel tabs aside>`
-  (`components/workspace/tabbed-panel.tsx`): a line-variant tab bar in place of the title bar.
+  (`components/layout/tabbed-panel.tsx`): a line-variant tab bar in place of the title bar.
 - Panels never scroll the page: the shell is `h-svh overflow-hidden` and each panel body
   scrolls on its own. Table headers are `sticky top-0 bg-card`.
 - The window minimum is 1024×640 (`tauri.conf.json`).

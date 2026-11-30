@@ -6,7 +6,7 @@ import { CountryFlag } from "@/components/common/country-flag";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { infoHeader } from "@/components/common/info-tip";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { screenStocksQuery } from "@/lib/avanza/queries";
 import { formatCompact, formatInteger, formatPrice, formatShare } from "@/lib/format";
@@ -69,7 +69,7 @@ const columns = col.columns([
 /** Stocks whose name matches `name`, most owned on Avanza first (top 100). Suspends. */
 export function ScreenerTable({ name }: { name: string }) {
   const { data } = useSuspenseQuery(screenStocksQuery(name));
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
 
   if (data.stocks.length === 0) return <Empty>{m.markets.screener.empty}</Empty>;
   return (

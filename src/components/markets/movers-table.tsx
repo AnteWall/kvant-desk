@@ -5,7 +5,7 @@ import { Change } from "@/components/common/change";
 import { CountryFlag } from "@/components/common/country-flag";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { gainersLosersQuery } from "@/lib/avanza/queries";
 import { formatCompact, formatPrice } from "@/lib/format";
@@ -45,7 +45,7 @@ const columns = col.columns([
 /** Today's biggest gainers or losers on Avanza's default stock list. Suspends. */
 export function MoversTable({ list }: { list: "gainers" | "losers" }) {
   const { data } = useSuspenseQuery(gainersLosersQuery);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
 
   if (data[list].length === 0) return <Empty>{m.markets.movers.empty}</Empty>;
   return (

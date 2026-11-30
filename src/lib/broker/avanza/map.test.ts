@@ -1,8 +1,10 @@
 import type { PositionListResponse, TotalValuesAccount } from "@kvant-dev/avanza";
 import { describe, expect, test } from "vitest";
 
+import type { Instrument } from "@/lib/avanza/instrument";
+
 import { loginId } from "../model/login";
-import { accountKind, toAccount, toPositions } from "./map";
+import { accountKind, toAccount, toInstrumentInfo, toPositions } from "./map";
 
 const login = loginId("avanza", "9");
 const amount = (value: number, unit = "SEK") => ({
@@ -117,5 +119,47 @@ describe("avanza broker", () => {
         mapOne(position("gift", null, null, { acquiredValue: amount(0) })).cost,
       ).toBeUndefined();
     });
+  });
+});
+
+describe("toInstrumentInfo", () => {
+  const base = {
+    kind: "listed",
+    orderbookId: "5247",
+    type: "STOCK",
+    name: "Saab B",
+    shortName: "SAAB B",
+    isin: "SE0021921269",
+    currency: "SEK",
+    countryCode: "SE",
+    marketPlaceName: "Stockholmsbörsen",
+  } satisfies Instrument;
+
+  test("a listed stock keys on its ISIN and keeps Avanza's orderbook as the listing", () => {
+    const info = toInstrumentInfo({ ...base, closingPrices: { oneYear: 400, oneWeek: "n/a" } });
+    expect(info).toMatchObject({
+      id: "isin:SE0021921269",
+      kind: "stock",
+      listing: { currency: "SEK", marketName: "Stockholmsbörsen", brokerIds: { avanza: "5247" } },
+      closes: { "1y": 400 },
+    });
+  });
+
+  test("a fund's developments become closes behind its NAV", () => {
+    const fund = {
+      nav: 200,
+      navDate: "2026-11-27T00:00:00",
+      developmentOneDay: 1,
+      developmentOneYear: 25,
+    };
+    const info = toInstrumentInfo({
+      ...base,
+      kind: "fund",
+      type: "FUND",
+      fund,
+    } as unknown as Instrument);
+    expect(info.kind).toBe("fund");
+    expect(info.closes["1y"]).toBe(160);
+    expect(info.price).toEqual({ value: 200, changeRatio: 0.01, date: "2026-11-27" });
   });
 });

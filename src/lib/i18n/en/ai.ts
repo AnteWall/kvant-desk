@@ -200,7 +200,7 @@ export const ai = {
     },
   },
   link: {
-    workspace: "Open in the workspace",
+    workspace: "Open its page",
     browser: "Open in the browser",
     news: "Read in News",
   },

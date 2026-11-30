@@ -2,11 +2,11 @@ import { ArrowLeftRight, Ban, Landmark, ListOrdered, ShieldAlert } from "lucide-
 
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { TableSkeleton } from "@/components/common/table-skeleton";
+import { TabbedPanel } from "@/components/layout/tabbed-panel";
 import { useAccount } from "@/components/layout/use-account";
 import { DealsTable } from "@/components/orders/deals-table";
 import { OrdersTable } from "@/components/orders/orders-table";
 import { StopLossesTable } from "@/components/orders/stop-losses-table";
-import { TabbedPanel } from "@/components/workspace/tabbed-panel";
 import { m } from "@/lib/i18n";
 
 const skeleton = <TableSkeleton rows={6} columns={8} />;

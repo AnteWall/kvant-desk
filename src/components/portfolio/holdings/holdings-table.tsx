@@ -10,6 +10,7 @@ import { infoHeader } from "@/components/common/info-tip";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
 import { SignedAmount } from "@/components/common/signed-amount";
 import { useColumnPicks } from "@/components/common/use-column-picks";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useGroupMenu } from "@/components/portfolio/holdings/use-group-menu";
 import { useGroup } from "@/components/portfolio/holdings/use-groups";
 import {
@@ -19,7 +20,6 @@ import {
   type PortfolioFilter,
 } from "@/components/portfolio/use-portfolio";
 import { Button } from "@/components/ui/button";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { dividendYields } from "@/lib/avanza/portfolio";
 import { stockKeyRatiosQuery } from "@/lib/avanza/queries";
@@ -225,7 +225,7 @@ export function HoldingsTable({
       s.column === column ? { column, desc: !s.desc } : { column, desc: !textColumns.has(column) },
     );
   const shown = useColumnPicks(holdingsColumns);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const columns = useMemo(
     () =>
       allColumns((h) => h.orderbookId && focus(h.orderbookId, avanzaType(h.kind)), plain).filter(

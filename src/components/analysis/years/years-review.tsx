@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import { DividendChart } from "@/components/analysis/years/dividend-chart";
 import { ValueChart } from "@/components/analysis/years/value-chart";
 import { YearsTable } from "@/components/analysis/years/years-table";
+import { Section, SectionRow } from "@/components/common/section";
 import { useHoldings } from "@/components/portfolio/use-holdings";
-import { Section, SectionRow } from "@/components/workspace/dossier/section";
 import {
   paidDividendsQuery,
   portfolioChartQuery,

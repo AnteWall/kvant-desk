@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { toAlertRow, type AlertRow } from "@/lib/avanza/loose-records";
 import { alertsQuery } from "@/lib/avanza/queries";
@@ -52,7 +52,7 @@ const emptyText = m.alerts.table.empty;
  * alerts. Suspends while loading.
  */
 export function AlertsTable({ list }: { list: keyof AlertsResponse | "triggered" }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { data } = useSuspenseQuery(alertsQuery(list));
   const rows = data.map(toAlertRow);
 

@@ -7,7 +7,7 @@ import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { infoHeader } from "@/components/common/info-tip";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { InstrumentType } from "@/lib/avanza/codes";
 import {
@@ -115,7 +115,7 @@ const allColumns = [
  */
 export function UpsideTable() {
   const { data: universe } = useSuspenseQuery(universeQuery);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const ids = universe.map((s) => s.orderbookId);
   const fundamentals = useQueries({ queries: ids.map(fundamentalsQuery), combine: dataOf });
   const quotes = useQueries({ queries: ids.map(quoteQuery), combine: dataOf });

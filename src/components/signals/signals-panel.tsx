@@ -4,9 +4,9 @@ import { useState } from "react";
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { Segmented } from "@/components/common/segmented";
 import { TableSkeleton } from "@/components/common/table-skeleton";
+import { Panel } from "@/components/layout/panel";
 import { SignalsTable } from "@/components/signals/signals-table";
 import { Button } from "@/components/ui/button";
-import { Panel } from "@/components/workspace/panel";
 import { m } from "@/lib/i18n";
 import { openRuleDialog } from "@/lib/rule-dialog";
 

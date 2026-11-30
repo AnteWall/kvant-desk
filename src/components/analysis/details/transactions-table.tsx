@@ -5,8 +5,8 @@ import { useState } from "react";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { SignedAmount } from "@/components/common/signed-amount";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useGroup } from "@/components/portfolio/holdings/use-groups";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { transactionsQuery } from "@/lib/avanza/queries";
 import { formatDate, formatInteger, formatPrice } from "@/lib/format";
 import { inGroup } from "@/lib/groups";
@@ -75,7 +75,7 @@ export function TransactionsTable() {
   });
   const { data } = useSuspenseQuery(transactionsQuery(from));
   const group = useGroup();
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   // A group holds instruments: its view drops cash moves like deposits.
   const rows = data.transactions
     .filter((t) => !group || inGroup(group, t.orderbook?.id, t.isin))

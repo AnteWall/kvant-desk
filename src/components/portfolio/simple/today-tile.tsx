@@ -7,10 +7,10 @@ import { Flash } from "@/components/common/flash";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
 import { SignedAmount } from "@/components/common/signed-amount";
 import { Skeleton } from "@/components/common/skeleton";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { Tile } from "@/components/portfolio/simple/tile";
 import { usePortfolio } from "@/components/portfolio/use-portfolio";
 import { Button } from "@/components/ui/button";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { avanzaType } from "@/lib/broker/avanza/map";
 import { m } from "@/lib/i18n";
 import { todayRatio, totals } from "@/lib/portfolio";
@@ -44,7 +44,7 @@ export function TodayTile() {
 
 function Today() {
   const { holdings } = usePortfolio();
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { value, today } = totals(holdings);
   const movers = holdings
     .map((h) => ({ h, ratio: todayRatio(h) }))

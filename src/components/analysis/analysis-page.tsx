@@ -7,7 +7,7 @@ import { OverlapView } from "@/components/analysis/overlap/overlap-view";
 import { ProfileView } from "@/components/analysis/profile/profile-view";
 import { TaxView } from "@/components/analysis/tax/tax-view";
 import { YearsView } from "@/components/analysis/years/years-view";
-import { TabbedPanel } from "@/components/workspace/tabbed-panel";
+import { TabbedPanel } from "@/components/layout/tabbed-panel";
 import { m } from "@/lib/i18n";
 
 /**

@@ -2,9 +2,9 @@ import { Bell, Target } from "lucide-react";
 
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { TableSkeleton } from "@/components/common/table-skeleton";
+import { Panel } from "@/components/layout/panel";
 import { UpsideTable } from "@/components/signals/upside-table";
 import { Button } from "@/components/ui/button";
-import { Panel } from "@/components/workspace/panel";
 import { m } from "@/lib/i18n";
 import { openRuleDialog } from "@/lib/rule-dialog";
 

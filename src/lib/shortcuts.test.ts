@@ -16,7 +16,7 @@ test("defaults match Ctrl or ⌘ and Alt digits", () => {
   expect(matches(key("KeyK", { ctrlKey: true }), getBinding("search"))).toBe(true);
   expect(matches(key("KeyK", { metaKey: true }), getBinding("search"))).toBe(true);
   expect(matches(key("KeyK"), getBinding("search"))).toBe(false);
-  expect(matches(key("Digit2", { altKey: true }), getBinding("page:/"))).toBe(true);
+  expect(matches(key("Digit2", { altKey: true }), getBinding("page:/watchlist"))).toBe(true);
 });
 
 test("taking another action's keys gives that action its default back", () => {

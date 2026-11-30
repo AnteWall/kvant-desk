@@ -42,3 +42,7 @@ export function SavedPanelGroup({
     />
   );
 }
+
+/** Resize handle between panels: panels sit on the app background with a 4px gutter that is the handle. */
+export const gutter =
+  "w-1 bg-transparent transition-colors hover:bg-ring/40 aria-[orientation=horizontal]:h-1";

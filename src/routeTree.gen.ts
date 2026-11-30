@@ -22,6 +22,8 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as RebalanceRouteImport } from './routes/rebalance'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignalsRouteImport } from './routes/signals'
+import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as InstrumentIdRouteImport } from './routes/instrument.$id'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as SettingsAssistantRouteImport } from './routes/settings.assistant'
 import { Route as SettingsDataRouteImport } from './routes/settings.data'
@@ -95,6 +97,16 @@ const SignalsRoute = SignalsRouteImport.update({
   path: '/signals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WatchlistRoute = WatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrumentIdRoute = InstrumentIdRouteImport.update({
+  id: '/instrument/$id',
+  path: '/instrument/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsIndexRoute = SettingsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -145,6 +157,8 @@ export interface FileRoutesByFullPath {
   '/rebalance': typeof RebalanceRoute
   '/settings': typeof SettingsRouteWithChildren
   '/signals': typeof SignalsRoute
+  '/watchlist': typeof WatchlistRoute
+  '/instrument/$id': typeof InstrumentIdRoute
   '/settings/assistant': typeof SettingsAssistantRoute
   '/settings/data': typeof SettingsDataRoute
   '/settings/general': typeof SettingsGeneralRoute
@@ -166,6 +180,8 @@ export interface FileRoutesByTo {
   '/portfolio': typeof PortfolioRoute
   '/rebalance': typeof RebalanceRoute
   '/signals': typeof SignalsRoute
+  '/watchlist': typeof WatchlistRoute
+  '/instrument/$id': typeof InstrumentIdRoute
   '/settings/assistant': typeof SettingsAssistantRoute
   '/settings/data': typeof SettingsDataRoute
   '/settings/general': typeof SettingsGeneralRoute
@@ -189,6 +205,8 @@ export interface FileRoutesById {
   '/rebalance': typeof RebalanceRoute
   '/settings': typeof SettingsRouteWithChildren
   '/signals': typeof SignalsRoute
+  '/watchlist': typeof WatchlistRoute
+  '/instrument/$id': typeof InstrumentIdRoute
   '/settings/assistant': typeof SettingsAssistantRoute
   '/settings/data': typeof SettingsDataRoute
   '/settings/general': typeof SettingsGeneralRoute
@@ -213,6 +231,8 @@ export interface FileRouteTypes {
     | '/rebalance'
     | '/settings'
     | '/signals'
+    | '/watchlist'
+    | '/instrument/$id'
     | '/settings/assistant'
     | '/settings/data'
     | '/settings/general'
@@ -234,6 +254,8 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/rebalance'
     | '/signals'
+    | '/watchlist'
+    | '/instrument/$id'
     | '/settings/assistant'
     | '/settings/data'
     | '/settings/general'
@@ -256,6 +278,8 @@ export interface FileRouteTypes {
     | '/rebalance'
     | '/settings'
     | '/signals'
+    | '/watchlist'
+    | '/instrument/$id'
     | '/settings/assistant'
     | '/settings/data'
     | '/settings/general'
@@ -279,6 +303,8 @@ export interface RootRouteChildren {
   RebalanceRoute: typeof RebalanceRoute
   SettingsRoute: typeof SettingsRouteWithChildren
   SignalsRoute: typeof SignalsRoute
+  WatchlistRoute: typeof WatchlistRoute
+  InstrumentIdRoute: typeof InstrumentIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -374,6 +400,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/watchlist': {
+      id: '/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrument/$id': {
+      id: '/instrument/$id'
+      path: '/instrument/$id'
+      fullPath: '/instrument/$id'
+      preLoaderRoute: typeof InstrumentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings/': {
       id: '/settings/'
       path: '/'
@@ -464,6 +504,8 @@ const rootRouteChildren: RootRouteChildren = {
   RebalanceRoute: RebalanceRoute,
   SettingsRoute: SettingsRouteWithChildren,
   SignalsRoute: SignalsRoute,
+  WatchlistRoute: WatchlistRoute,
+  InstrumentIdRoute: InstrumentIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

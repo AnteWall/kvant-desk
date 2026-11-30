@@ -1,44 +1,38 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useLocation, useSearch } from "@tanstack/react-router";
 
+import { useInstrumentInView } from "@/components/instrument/use-instrument";
 import { pages } from "@/components/layout/pages";
 import { useAccount } from "@/components/layout/use-account";
-import { useFocusedInstrument } from "@/components/workspace/use-focused-instrument";
 import type { ContextItem } from "@/lib/ai/context";
-import { instrumentQuery, newsFeedQuery } from "@/lib/avanza/queries";
+import { newsFeedQuery } from "@/lib/avanza/queries";
 import { m } from "@/lib/i18n";
 
 /**
  * What the user is looking at right now, as context for the assistant: the page, the account
- * the views are scoped to, the instrument in focus (workspace) and the article being read
+ * the views are scoped to, the instrument whose page is open and the article being read
  * (News). Reads data the page already loaded; it never fetches anything new.
  */
 export function useViewContext(): ContextItem[] {
   const pathname = useLocation({ select: (l) => l.pathname });
   const { article } = useSearch({ strict: false }) as { article?: string };
   const account = useAccount();
-  const focus = useFocusedInstrument();
+  const inView = useInstrumentInView();
   const queryClient = useQueryClient();
-  const inWorkspace = pathname === "/";
-  // Same key as the workspace header, so this reads the instrument it already shows.
-  const { data: instrument } = useQuery({
-    ...instrumentQuery(focus?.id ?? "", focus?.type),
-    enabled: inWorkspace && !!focus,
-  });
 
   const items: ContextItem[] = [];
   const page = pathname.startsWith("/settings")
     ? m.common.settings
-    : pages.find((p) => p.to === pathname)?.label;
+    : pages.find((p) => p.to === pathname || pathname.startsWith(`${p.to}/`))?.label;
   if (page) items.push({ kind: "page", label: page });
   if (account.id) items.push({ kind: "account", label: account.label });
-  if (inWorkspace && focus && instrument) {
+  if (inView?.focus) {
     items.push({
       kind: "instrument",
-      id: focus.id,
-      type: focus.type,
-      name: instrument.shortName || instrument.name,
-      isin: instrument.isin,
+      id: inView.focus.id,
+      type: inView.focus.type,
+      name: inView.info.shortName,
+      isin: inView.info.isin,
     });
   }
   if (pathname === "/news" && article) {

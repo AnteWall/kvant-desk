@@ -2,8 +2,8 @@ import { ArrowUpRight, Newspaper } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { InstrumentLogo } from "@/components/common/instrument-logo";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useOpenArticle } from "@/components/news/use-open-article";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import type { AppLink as Link } from "@/lib/ai/links";
 import { m } from "@/lib/i18n";
 
@@ -12,7 +12,7 @@ import { m } from "@/lib/i18n";
  * instrument in the workspace, Avanza's articles in the News reader, others in the browser.
  */
 export function AppLink({ link, children }: { link: Link; children: ReactNode }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const openArticle = useOpenArticle();
   const text = typeof children === "string" ? children : "";
 

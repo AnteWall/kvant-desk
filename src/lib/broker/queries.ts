@@ -1,11 +1,14 @@
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 
 import { avanza, meQuery } from "@/lib/avanza/client";
+import { quoteQuery } from "@/lib/avanza/queries";
 import { refreshEvery } from "@/lib/refresh-intervals";
 
 import { avanzaProvider } from "./avanza";
+import { toQuote } from "./avanza/map";
 import { mergeDevelopments, type Period } from "./development";
 import type { Account } from "./model/account";
+import type { InstrumentId, InstrumentKind, Listing } from "./model/instrument";
 import { Broker, loginId } from "./model/login";
 import type { BrokerProvider } from "./provider";
 
@@ -22,7 +25,7 @@ function providers(client: QueryClient): BrokerProvider[] {
     broker: Broker.Avanza,
     name: user.greetingName,
   };
-  return [avanzaProvider(avanza, login)];
+  return [avanzaProvider(avanza, login, client)];
 }
 
 // ponytail: one failing login fails the query; mark that login stale instead once there are two.
@@ -63,3 +66,28 @@ export const brokerDevelopmentQuery = (period: Period, accounts?: readonly Accou
     },
     staleTime: 5 * 60_000,
   });
+
+/**
+ * An instrument from the first login whose broker knows it. `kind` is a hint that saves
+ * probing; it isn't part of the key, so a link with and without it share the cache.
+ */
+export const brokerInstrumentQuery = (id: InstrumentId, kind?: InstrumentKind) =>
+  queryOptions({
+    queryKey: ["broker", "instrument", id],
+    queryFn: async ({ client, signal }) => {
+      for (const p of providers(client)) {
+        const info = await p.instrument?.(id, kind, signal);
+        if (info) return info;
+      }
+      throw new Error(`No broker lists ${id}`);
+    },
+    staleTime: 60 * 60_000,
+  });
+
+/**
+ * A listing's live quote.
+ * ponytail: Avanza serves every listing's quote, on its own cache key so its push stream keeps
+ * moving it; route by `listing.brokerIds` once a second broker has listings of its own.
+ */
+export const brokerQuoteQuery = (listing: Listing) =>
+  queryOptions({ ...quoteQuery(listing.brokerIds.avanza ?? ""), select: toQuote });

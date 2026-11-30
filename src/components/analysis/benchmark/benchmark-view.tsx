@@ -4,10 +4,10 @@ import { useState } from "react";
 import { AttributionTable } from "@/components/analysis/benchmark/attribution-table";
 import { BenchmarkComparison } from "@/components/analysis/benchmark/benchmark-comparison";
 import { AsyncBoundary } from "@/components/common/async-boundary";
+import { Section } from "@/components/common/section";
 import { Segmented } from "@/components/common/segmented";
 import { Skeleton } from "@/components/common/skeleton";
 import { TableSkeleton } from "@/components/common/table-skeleton";
-import { Section } from "@/components/workspace/dossier/section";
 import { m } from "@/lib/i18n";
 
 const periods: { label: string; value: PerformancePeriod }[] = [

@@ -5,7 +5,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export const briefing = {
   views: { visit: "Since last visit", today: "Today" },
   homeView: "Home view",
-  openInWorkspace: "Open in the workspace",
+  openInWorkspace: "Open its page",
   viewAll: "View all",
   masthead: {
     sinceLastVisit: "Since last visit",
@@ -62,6 +62,6 @@ export const briefing = {
       "Next time you sign in, or open KvantDesk after 12 hours away, Home also shows what changed while you were gone.",
     since:
       "This page stays as it is until your next visit: when you sign in again, or open KvantDesk after 12 hours away.",
-    openWorkspace: "Open the workspace",
+    openWorkspace: "Open your watchlist",
   },
 };

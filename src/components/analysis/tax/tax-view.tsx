@@ -3,9 +3,9 @@ import { useState } from "react";
 import { FeesSummary } from "@/components/analysis/tax/fees-summary";
 import { IskTaxYear } from "@/components/analysis/tax/isk-tax-year";
 import { AsyncBoundary } from "@/components/common/async-boundary";
+import { Section } from "@/components/common/section";
 import { Segmented } from "@/components/common/segmented";
 import { Skeleton } from "@/components/common/skeleton";
-import { Section } from "@/components/workspace/dossier/section";
 import { m } from "@/lib/i18n";
 import { stockholmDay } from "@/lib/snapshots";
 

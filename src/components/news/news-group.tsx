@@ -3,8 +3,8 @@ import { useState } from "react";
 import { AskMenu } from "@/components/ai/ask-menu";
 import { Change } from "@/components/common/change";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { NewsItem } from "@/components/news/news-item";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { m } from "@/lib/i18n";
 import type { NewsGroup as Group } from "@/lib/news";
@@ -32,7 +32,7 @@ export function NewsGroup({
   selectedUrl?: string;
   onToggle: (url: string) => void;
 }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, SHOWN);
 

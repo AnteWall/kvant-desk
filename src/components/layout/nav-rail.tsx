@@ -86,7 +86,7 @@ export function NavRail() {
                 <Button
                   variant="ghost"
                   aria-label={item.label}
-                  data-active={item.to === pathname}
+                  data-active={pathname === item.to || pathname.startsWith(`${item.to}/`)}
                   onClick={() => void navigate({ to: item.to })}
                   className={itemClass}
                 />

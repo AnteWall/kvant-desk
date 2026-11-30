@@ -2,14 +2,13 @@ import { Flame, TrendingDown, TrendingUp } from "lucide-react";
 
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { TableSkeleton } from "@/components/common/table-skeleton";
-import { SavedPanelGroup } from "@/components/layout/saved-panel-group";
+import { gutter, SavedPanelGroup } from "@/components/layout/saved-panel-group";
+import { TabbedPanel } from "@/components/layout/tabbed-panel";
 import { IndexPanel } from "@/components/markets/index-panel";
 import { MoversTable } from "@/components/markets/movers-table";
 import { ScreenerPanel } from "@/components/markets/screener-panel";
 import { TrendingTable } from "@/components/markets/trending-table";
 import { ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
-import { TabbedPanel } from "@/components/workspace/tabbed-panel";
-import { gutter } from "@/components/workspace/workspace";
 import { m } from "@/lib/i18n";
 
 const skeleton = <TableSkeleton rows={10} columns={4} />;

@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PopoutPage } from "@/components/workspace/popout/popout-page";
+import { InstrumentPage } from "@/components/instrument/instrument-page";
+import { parseKind, type InstrumentKind } from "@/lib/broker/model/instrument";
 
-// A pinned instrument in its own window (chart and order book), opened with `openPopout`.
+// A pinned instrument in its own window, opened with `openPopout`.
 export const Route = createFileRoute("/popout")({
-  validateSearch: (search): { ob?: string; type?: string } => ({
-    ...(search.ob ? { ob: String(search.ob) } : {}),
-    ...(typeof search.type === "string" ? { type: search.type } : {}),
+  validateSearch: (search): { id?: string; kind?: InstrumentKind } => ({
+    id: typeof search.id === "string" ? search.id : undefined,
+    kind: parseKind(search.kind),
   }),
-  component: PopoutPage,
+  component: InstrumentPage,
 });

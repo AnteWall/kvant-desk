@@ -3,8 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { Side } from "@/components/common/side";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useAccount } from "@/components/layout/use-account";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { toDealRow, type OrderRow } from "@/lib/avanza/loose-records";
 import { dealsQuery } from "@/lib/avanza/queries";
@@ -54,7 +54,7 @@ const columns = col.columns([
 /** Today's executed deals, listed and fund, newest first. Suspends while loading. */
 export function DealsTable() {
   const { data } = useSuspenseQuery(dealsQuery);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { id: account } = useAccount();
   // shortcut: rows without a readable account id are kept; filter server-side if the SDK adds it.
   const rows = [...data.deals, ...data.fundDeals]

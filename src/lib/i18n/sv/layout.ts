@@ -7,9 +7,9 @@ export const layout: Messages["layout"] = {
       description:
         "Hur det går för din portfölj: idag, eller vad som hänt medan du var borta, och vad som väntar.",
     },
-    workspace: {
-      label: "Arbetsyta",
-      description: "Bevakningslistor, grafer, orderdjup och allt om värdepappret du tittar på.",
+    watchlist: {
+      label: "Bevakning",
+      description: "Värdepappren du följer, med kurser i realtid.",
     },
     portfolio: {
       label: "Portfölj",

@@ -249,7 +249,7 @@ export const portfolio = {
     other: "Other",
   },
   table: {
-    open: (name: string) => `Open ${name} in the workspace`,
+    open: (name: string) => `Open ${name}`,
     /** A fund's part inside the filters: "63,0 % in USA". */
     exposure: (share: string, what: string) => `${share} in ${what}`,
     count: (n: number) => (n === 1 ? "1 holding" : `${n} holdings`),

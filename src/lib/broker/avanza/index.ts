@@ -1,9 +1,13 @@
 import type { AvanzaClient, PerformancePeriod } from "@kvant-dev/avanza";
+import type { QueryClient } from "@tanstack/react-query";
+
+import { instrumentQuery } from "@/lib/avanza/queries";
 
 import { Period, type Development } from "../development";
-import type { Login } from "../model/login";
+import { Broker, type Login } from "../model/login";
 import type { BrokerProvider } from "../provider";
-import { toAccount, toPositions } from "./map";
+import { brokerIdOf } from "../registry";
+import { avanzaType, toAccount, toInstrumentInfo, toPositions } from "./map";
 
 const periods: Record<Period, PerformancePeriod> = {
   [Period.OneMonth]: "ONE_MONTH",
@@ -15,9 +19,20 @@ const periods: Record<Period, PerformancePeriod> = {
   [Period.All]: "ALL_TIME",
 };
 
-export function avanzaProvider(client: AvanzaClient, login: Login): BrokerProvider {
+/** `queries` shares the instrument cache with the pages still on Avanza's own types. */
+export function avanzaProvider(
+  client: AvanzaClient,
+  login: Login,
+  queries: QueryClient,
+): BrokerProvider {
   return {
     login,
+    instrument: async (id, kind) => {
+      const orderbookId = brokerIdOf(id, Broker.Avanza);
+      if (!orderbookId) return null;
+      const type = kind && avanzaType(kind);
+      return toInstrumentInfo(await queries.fetchQuery(instrumentQuery(orderbookId, type)));
+    },
     accounts: async (signal) =>
       (await client.performance.totalValues(undefined, signal)).accounts.map((a) =>
         toAccount(a, login.id),

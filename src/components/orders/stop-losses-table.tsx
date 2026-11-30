@@ -3,8 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { Side } from "@/components/common/side";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useAccount } from "@/components/layout/use-account";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { toStopLossRow, type StopLossRow } from "@/lib/avanza/loose-records";
 import { stopLossesQuery } from "@/lib/avanza/queries";
@@ -59,7 +59,7 @@ const columns = col.columns([
 /** Active stop-loss orders on every account. Suspends while loading. */
 export function StopLossesTable() {
   const { data } = useSuspenseQuery(stopLossesQuery);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   const { id: account } = useAccount();
   const rows = data
     .map(toStopLossRow)

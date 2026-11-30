@@ -720,17 +720,26 @@ function stockDetails(i: DemoInstrument): StockDetails {
 
 // ---- Funds and ETFs ----
 
-const FUND_HOLDINGS = [
-  "Microsoft",
-  "NVIDIA",
-  "Apple",
-  "Amazon",
-  "Alphabet",
-  "Meta",
-  "Broadcom",
-  "Taiwan Semiconductor",
+// Name and country, so picking a country narrows the holdings.
+const FUND_HOLDINGS: [string, string][] = [
+  ["Microsoft", "US"],
+  ["NVIDIA", "US"],
+  ["Apple", "US"],
+  ["Amazon", "US"],
+  ["Alphabet", "US"],
+  ["Meta", "US"],
+  ["Broadcom", "US"],
+  ["Taiwan Semiconductor", "TW"],
+  ["Investor B", "SE"],
+  ["Atlas Copco A", "SE"],
+];
+const SWEDISH_HOLDINGS = [
   "Investor B",
   "Atlas Copco A",
+  "Volvo B",
+  "Saab B",
+  "Assa Abloy B",
+  "Ericsson B",
 ];
 
 function fundGuide(i: DemoInstrument): FundGuide {
@@ -780,9 +789,9 @@ function fundGuide(i: DemoInstrument): FundGuide {
           point("Övriga", 23.0),
         ],
     holdingChartData: (swedish
-      ? ["Investor B", "Atlas Copco A", "Volvo B", "Saab B", "Assa Abloy B", "Ericsson B"]
+      ? SWEDISH_HOLDINGS.map((name): [string, string] => [name, "SE"])
       : FUND_HOLDINGS
-    ).map((name, k) => point(name, round(6.2 - k * 0.55, 2))),
+    ).map(([name, country], k) => point(name, round(6.2 - k * 0.55, 2), country)),
     sectorChartData: [
       point("Informationsteknik", 26.1),
       point("Finans", 16.4),

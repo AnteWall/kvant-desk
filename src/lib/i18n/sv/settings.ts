@@ -30,16 +30,10 @@ export const settings: Messages["settings"] = {
       comfortable: "Luftig",
       compact: "Kompakt",
     },
-    workspace: {
-      label: "Arbetsyta",
-      hint: "Enkel visar din bevakningslista och allt om värdepappret. Handel lägger till orderdjup och en uppskattning före affären.",
-      simple: "Enkel",
-      trading: "Handel",
-    },
     window: "Fönster",
     openOn: {
       label: "Öppna på",
-      hint: "Sidan du ser när du har loggat in. Hem sammanfattar din portfölj, Arbetsyta har grafer och orderdjup.",
+      hint: "Sidan du ser när du har loggat in. Hem sammanfattar din dag, Portfölj visar allt du äger.",
     },
     inAppFrame: {
       label: "Fönsterknappar i appen",
@@ -127,7 +121,8 @@ export const settings: Messages["settings"] = {
       assistant: { label: "Assistent", hint: "Öppna eller stäng assistentpanelen." },
     },
     fixedRows: {
-      chartRange: { label: "Grafens period", hint: "I arbetsytans översikt." },
+      chartRange: { label: "Grafens period", hint: "På ett värdepappers sida." },
+      trade: { label: "Orderdjup", hint: "Öppna eller stäng det bredvid ett värdepappers sida." },
       tables: { label: "Tabeller", hint: "Flytta mellan rader och öppna en." },
       addInstrument: { label: "Lägg till värdepapper", hint: "På sidan Ombalansera." },
     },

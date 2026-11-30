@@ -22,7 +22,7 @@ export const news: Messages["news"] = {
     comingUpSubtitle: "Rapporter och x-dagar",
     theCalendar: "kalendern",
   },
-  openInWorkspace: "Öppna i arbetsytan",
+  openInWorkspace: "Öppna dess sida",
   calendar: {
     empty: "Inga kommande rapporter eller utdelningar.",
     showLater: (n) => `Visa senare (${n})`,

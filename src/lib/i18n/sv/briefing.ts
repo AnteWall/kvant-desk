@@ -5,7 +5,7 @@ const days = (n: number) => (n === 1 ? "1 dag" : `${n} dagar`);
 export const briefing: Messages["briefing"] = {
   views: { visit: "Sedan senaste besöket", today: "Idag" },
   homeView: "Vy för Hem",
-  openInWorkspace: "Öppna i arbetsytan",
+  openInWorkspace: "Öppna dess sida",
   viewAll: "Visa alla",
   masthead: {
     sinceLastVisit: "Sedan senaste besöket",
@@ -55,6 +55,6 @@ export const briefing: Messages["briefing"] = {
       "Nästa gång du loggar in, eller öppnar KvantDesk efter 12 timmar borta, visar Hem också vad som hänt medan du var borta.",
     since:
       "Sidan står kvar som den är till ditt nästa besök: när du loggar in igen, eller öppnar KvantDesk efter 12 timmar borta.",
-    openWorkspace: "Öppna arbetsytan",
+    openWorkspace: "Öppna bevakningslistan",
   },
 };

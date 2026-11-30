@@ -4,7 +4,7 @@ import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { Empty } from "@/components/common/empty";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
 import { SignedAmount } from "@/components/common/signed-amount";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import { formatDate, formatInteger } from "@/lib/format";
 import { m } from "@/lib/i18n";
@@ -51,7 +51,7 @@ const columns = col.columns([
 
 /** The trades behind a check, worst result first; a row opens the stock. */
 export function EvidenceTable({ finding }: { finding: Finding }) {
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
   return (
     <>
       {finding.evidence.length === 0 ? (

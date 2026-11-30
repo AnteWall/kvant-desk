@@ -4,14 +4,13 @@ import { CalendarDays, FileText, Newspaper, X } from "lucide-react";
 import { AsyncBoundary } from "@/components/common/async-boundary";
 import { Skeleton } from "@/components/common/skeleton";
 import { TableSkeleton } from "@/components/common/table-skeleton";
-import { SavedPanelGroup } from "@/components/layout/saved-panel-group";
+import { Panel } from "@/components/layout/panel";
+import { gutter, SavedPanelGroup } from "@/components/layout/saved-panel-group";
 import { ArticleView } from "@/components/news/article-view";
 import { NewsCalendar } from "@/components/news/news-calendar";
 import { NewsFeed } from "@/components/news/news-feed";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
-import { Panel } from "@/components/workspace/panel";
-import { gutter } from "@/components/workspace/workspace";
 import { m } from "@/lib/i18n";
 
 const articleSkeleton = (

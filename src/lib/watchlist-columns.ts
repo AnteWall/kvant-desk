@@ -6,13 +6,13 @@ import { columnPicks } from "./column-picks";
 // and add bid, ask, spread… to use it as a quote board.
 const labels = {
   change: "+/- %",
-  changeAbs: m.workspace.watchlist.columns.changeAbs,
-  bid: m.workspace.watchlist.columns.bid,
-  ask: m.workspace.watchlist.columns.ask,
-  spread: m.workspace.watchlist.columns.spread,
+  changeAbs: m.instrument.watchlist.columns.changeAbs,
+  bid: m.instrument.watchlist.columns.bid,
+  ask: m.instrument.watchlist.columns.ask,
+  spread: m.instrument.watchlist.columns.spread,
   high: m.common.high,
   low: m.common.low,
-  close: m.workspace.watchlist.columns.prevClose,
+  close: m.instrument.watchlist.columns.prevClose,
   volume: m.common.volume,
   turnover: m.common.turnover,
 };

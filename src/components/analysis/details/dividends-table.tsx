@@ -2,8 +2,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { DataTable, dataTableColumns } from "@/components/common/data-table";
 import { InstrumentLogo } from "@/components/common/instrument-logo";
+import { useOpenInstrument } from "@/components/instrument/use-instrument";
 import { useHoldings } from "@/components/portfolio/use-holdings";
-import { useFocusInstrument } from "@/components/workspace/use-focused-instrument";
 import { instrumentItem } from "@/lib/ai/context";
 import type { Holding } from "@/lib/avanza/portfolio";
 import { stockKeyRatiosQuery } from "@/lib/avanza/queries";
@@ -73,7 +73,7 @@ const columns = col.columns([
 export function DividendsTable() {
   const { holdings } = useHoldings({ grouped: true });
   const { data: ratios } = useSuspenseQuery(stockKeyRatiosQuery);
-  const focus = useFocusInstrument();
+  const focus = useOpenInstrument();
 
   const byPosition = new Map(ratios.map((r) => [r.positionId, r]));
   const rows: Row[] = [];
