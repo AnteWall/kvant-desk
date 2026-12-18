@@ -27,11 +27,13 @@ export function Analysts({ orderbookId }: { orderbookId: string }) {
     },
   ];
   const total = split?.reduce((sum, s) => sum + s.n, 0) ?? 0;
+  // Avanza doesn't always date the consensus; the price targets usually are.
+  const asOf = [rec?.date, targets?.date].find((d) => d && !Number.isNaN(Date.parse(d)));
 
   return (
     <Section
       title={m.instrument.analysts.title}
-      aside={rec && m.instrument.dossier.asOf(formatDate(rec.date))}
+      aside={asOf && m.instrument.dossier.asOf(formatDate(asOf))}
     >
       <div className="flex flex-col gap-5">
         {split && total > 0 && (
