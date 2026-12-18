@@ -119,10 +119,11 @@ export function Snapshot({ instrument }: { instrument: Instrument }) {
 
   const upcoming = details?.dividends?.events[0];
   const lastPaid = details?.dividends?.pastEvents[0];
-  if (ki.directYield != null || upcoming)
+  const dividendYield = ki.ordinaryDirectYield;
+  if (dividendYield != null || upcoming)
     facts.push({
       label: t.dividendYield,
-      value: ki.directYield != null ? formatShare(ki.directYield) : "–",
+      value: dividendYield != null ? formatShare(dividendYield) : "–",
       note: upcoming
         ? t.exDate(
             formatDay(upcoming.exDate),
