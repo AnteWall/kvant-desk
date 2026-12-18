@@ -2,7 +2,6 @@ import type {
   AlertsResponse,
   ChartPeriod,
   InsightsPeriod,
-  ListedInstrumentType,
   PerformanceDateRange,
   PerformancePeriod,
   SearchHit,
@@ -460,13 +459,8 @@ export const companyEventsQuery = (orderbookId: string, period: ChartPeriod) =>
 export const stockDetailsQuery = (orderbookId: string) =>
   queryOptions({
     queryKey: ["instrument", orderbookId, "stock-details"],
-    // Same endpoint family as other listed details; the SDK just doesn't type "stock".
     queryFn: async ({ signal }) =>
-      (await avanza.market.instrumentDetails(
-        "stock" as ListedInstrumentType,
-        orderbookId,
-        signal,
-      )) as unknown as StockDetails,
+      (await avanza.market.stockDetails(orderbookId, signal)) as unknown as StockDetails,
     staleTime: 60 * 60_000,
   });
 
