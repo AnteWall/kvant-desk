@@ -468,7 +468,8 @@ export const stockDetailsQuery = (orderbookId: string) =>
 export const stockAnalysisQuery = (orderbookId: string) =>
   queryOptions({
     queryKey: ["instrument", orderbookId, "analysis"],
-    queryFn: ({ signal }) => avanza.market.stockAnalysis(orderbookId, signal),
+    // Avanza dropped the public analysis endpoint; the signed-in one has the same series.
+    queryFn: ({ signal }) => avanza.market.stockEstimates(orderbookId, signal),
     staleTime: 60 * 60_000,
   });
 

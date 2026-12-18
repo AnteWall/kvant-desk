@@ -24,15 +24,21 @@ const series = [
 ];
 const YEARS = 8;
 
+/** The reported years; coming years only carry an analyst estimate. */
+const reported = (points: readonly { financialYear: number; value?: number }[] = []) =>
+  points.flatMap((p) =>
+    p.value == null ? [] : [{ financialYear: p.financialYear, value: p.value }],
+  );
+
 /** Sales and net profit per year, side by side, for the last eight years. */
 export function FinancialsChart({ orderbookId }: { orderbookId: string }) {
   const { data } = useSuspenseQuery(stockAnalysisQuery(orderbookId));
   const byYear = data.companyFinancialsByYear;
-  const margin = byYear.profitMargin?.at(-1);
+  const margin = reported(byYear.profitMargin).at(-1);
 
   const definition = useMemo(() => {
     const bars: Bar[] = series.flatMap(({ key, label }) =>
-      (byYear[key] ?? [])
+      reported(byYear[key])
         .slice(-YEARS)
         .map((p) => ({ year: String(p.financialYear), metric: label, value: p.value })),
     );

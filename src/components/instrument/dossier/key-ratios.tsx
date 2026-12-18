@@ -74,12 +74,14 @@ export function KeyRatios({ instrument }: { instrument: Instrument }) {
     return [{ label, now: own.latest, average: own.average, sector: peer, format }];
   });
 
-  const share = (v: number | undefined) => (v == null ? "–" : formatShare(v));
+  const share = (v: number | null | undefined) => (v == null ? "–" : formatShare(v));
+  // Avanza moved the margins from the stock's key indicators to the analysis summary.
+  const latest = (key: string) => analysis.keyRatiosByYear[key]?.latest;
   const extra = ki
     ? [
-        { label: m.instrument.ratios.grossMargin, value: share(ki.grossMargin) },
-        { label: m.instrument.ratios.operatingMargin, value: share(ki.operatingProfitMargin) },
-        { label: m.instrument.ratios.netMargin, value: share(ki.netMargin) },
+        { label: m.instrument.ratios.grossMargin, value: share(latest("grossMargin")) },
+        { label: m.instrument.ratios.operatingMargin, value: share(latest("ebitMarginRatio")) },
+        { label: m.instrument.ratios.netMargin, value: share(latest("netMargin")) },
         { label: "ROCE", value: share(ki.returnOnCapitalEmployed) },
         { label: m.instrument.ratios.equityRatio, value: share(ki.equityRatio) },
         { label: "Beta", value: ki.beta == null ? "–" : formatPrice(ki.beta) },

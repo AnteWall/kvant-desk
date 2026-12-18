@@ -142,10 +142,8 @@ function stock(i: DemoInstrument): StockInfo {
       volatility: round(pick(i.orderbookId, "vola", 18, 42), 2),
       beta: round(pick(i.orderbookId, "beta", 0.6, 1.5), 2),
       priceEarningsRatio: i.pe,
-      priceSalesRatio: round(pick(i.orderbookId, "ps", 0.8, 7), 2),
       priceBookRatio: round(pick(i.orderbookId, "pb", 1.1, 9), 2),
       evEbitRatio: round((i.pe ?? 15) * 0.8, 2),
-      directYield: i.yield,
       ordinaryDirectYield: i.yield,
       totalDirectYield: i.yield,
       shortSellingRatio: round(shortRatio(i), 4),
@@ -153,9 +151,6 @@ function stock(i: DemoInstrument): StockInfo {
       returnOnTotalAssets: round(pick(i.orderbookId, "roa", 0.03, 0.14), 4),
       returnOnCapitalEmployed: round(pick(i.orderbookId, "roce", 0.08, 0.3), 4),
       equityRatio: round(pick(i.orderbookId, "eqr", 0.25, 0.6), 4),
-      operatingProfitMargin: round(pick(i.orderbookId, "opm", 0.08, 0.28), 4),
-      grossMargin: round(pick(i.orderbookId, "gm", 0.25, 0.6), 4),
-      netMargin: round(pick(i.orderbookId, "nm", 0.05, 0.22), 4),
       dividendsPerYear: dividendAmount > 0 ? 1 : 0,
       marketCapital: { value: i.marketCap, currency: "SEK" },
       earningsPerShare: { value: round(i.price / (i.pe ?? 20), 2), currency: i.currency },
@@ -405,6 +400,9 @@ function stockAnalysis(i: DemoInstrument): StockAnalysis {
     earningsPerShare: series("eps", eps, 0.4),
     priceSalesRatio: series("psr", pick(i.orderbookId, "ps", 0.8, 7)),
     priceBookRatio: series("pbr", pick(i.orderbookId, "pb", 1.1, 9)),
+    grossMargin: series("gm", pick(i.orderbookId, "gm", 0.25, 0.6)),
+    ebitMarginRatio: series("opm", pick(i.orderbookId, "opm", 0.08, 0.28)),
+    netMargin: series("nm", pick(i.orderbookId, "nm", 0.05, 0.22)),
   };
   const summary = Object.fromEntries(
     Object.entries(byYear).map(([k, s]) => [
@@ -969,14 +967,28 @@ const id =
     handle(need(m[1]), req);
 
 export const instrumentRoutes: Route[] = [
-  get(/^\/_api\/market-guide\/stock\/(\d+)$/, id(stock)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/marketplace$/, id(marketplace)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/quote$/, id(quote)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/orderdepth$/, id(orderDepth)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/trades$/, id(trades)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/broker-trade-summaries$/, id(brokers)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/details$/, id(stockDetails)),
-  get(/^\/_api\/market-guide\/stock\/(\d+)\/analysis$/, id(stockAnalysis)),
+  // Avanza splits a stock over these; the SDK's `stock()` puts them back together.
+  get(
+    /^\/_api\/stock-guide\/(\d+)$/,
+    id((i) => {
+      const { orderbookId, name, isin, tradable, listing, type } = stock(i);
+      return { orderbookId, name, isin, tradable, listing, instrumentType: type };
+    }),
+  ),
+  get(
+    /^\/_api\/stock-guide\/(\d+)\/details$/,
+    id((i) => {
+      const { sectors, keyIndicators } = stock(i);
+      return { ...stockDetails(i), sectors, keyIndicators };
+    }),
+  ),
+  get(/^\/_api\/stock-guide\/(\d+)\/historical-closing-prices$/, id(historicalClosingPrices)),
+  get(/^\/_api\/stock-guide\/(\d+)\/marketplace$/, id(marketplace)),
+  get(/^\/_api\/stock-guide\/(\d+)\/quote$/, id(quote)),
+  get(/^\/_api\/stock-guide\/(\d+)\/orderdepth$/, id(orderDepth)),
+  get(/^\/_api\/stock-guide\/(\d+)\/trades$/, id(trades)),
+  get(/^\/_api\/stock-guide\/(\d+)\/broker-trade-summaries$/, id(brokers)),
+  get(/^\/_api\/market-stock-analysis\/analysis\/(\d+)$/, id(stockAnalysis)),
   get(/^\/_api\/market-guide\/number-of-owners\/(\d+)$/, id(ownersHistory)),
   get(/^\/_api\/market-guide\/short-selling\/(\d+)$/, id(shortSelling)),
   get(/^\/_api\/market-insider-transactions\/transactions\/(\d+)$/, id(insiderTrades)),
